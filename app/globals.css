@@ -1342,3 +1342,5 @@ html.stack footer { position: relative; z-index: 5; background: var(--bg); }
 /* pictures: show the whole image, never crop */
 .ps-cover, .tile .cover { background: radial-gradient(circle at 50% 40%, #151a26, #07080c); }
 .ps-cover img, .tile .cover img { object-fit: contain; }
+
+html.stack { overscroll-behavior-y: none; }

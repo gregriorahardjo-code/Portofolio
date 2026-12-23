@@ -37,17 +37,159 @@ export default function HomeSnap() {
       });
     };
 
+    // ---------- hard-stop paging: one gesture = exactly one slide ----------
+    let animating = false;
+    let lastWheel = 0;
+    let settle = 0;
+    let positions = [];
+
+    const canHijack = () => {
+      const vh = window.innerHeight;
+      return slides.every((el) => el.offsetHeight <= vh + 2);
+    };
+
+    const computePositions = () => {
+      // sticky elements report a moving offsetTop, so sum the heights instead
+      let acc = 0; // the hero is the first thing on the page
+      positions = slides.map((el) => {
+        const y = acc;
+        acc += el.offsetHeight;
+        return y;
+      });
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max - positions[positions.length - 1] > 8) positions.push(max); // footer stop
+    };
+
+    const current = () => {
+      const y = window.scrollY;
+      let best = 0;
+      positions.forEach((pos, i) => {
+        if (Math.abs(pos - y) < Math.abs(positions[best] - y)) best = i;
+      });
+      return best;
+    };
+
+    const goTo = (i) => {
+      i = Math.max(0, Math.min(positions.length - 1, i));
+      const from = window.scrollY;
+      const to = positions[i];
+      if (Math.abs(to - from) < 2) return;
+      animating = true;
+      const dur = reduce ? 1 : 650;
+      const t0 = performance.now();
+      const ease = (t) => 1 - Math.pow(1 - t, 4);
+      const step = (now) => {
+        const t = Math.min(1, (now - t0) / dur);
+        window.scrollTo(0, from + (to - from) * ease(t));
+        if (t < 1) requestAnimationFrame(step);
+        else {
+          animating = false;
+          lastWheel = performance.now();
+        }
+      };
+      requestAnimationFrame(step);
+    };
+
+    const move = (dir) => {
+      if (animating) return;
+      computePositions();
+      goTo(current() + dir);
+    };
+
+    const onWheel = (e) => {
+      if (!canHijack()) return;
+      if (e.ctrlKey) return; // pinch zoom
+      e.preventDefault();
+      const now = performance.now();
+      const gap = now - lastWheel;
+      lastWheel = now;
+      if (animating) return;
+      // ignore trackpad inertia: only start a new page after a short pause in wheel events
+      if (gap < 140) {
+        if (!onWheel.fresh) return;
+      }
+      if (Math.abs(e.deltaY) < 4) return;
+      onWheel.fresh = false;
+      move(e.deltaY > 0 ? 1 : -1);
+    };
+    onWheel.fresh = true;
+    // mark a "fresh" gesture once the wheel has been quiet
+    const quiet = setInterval(() => {
+      if (performance.now() - lastWheel > 140) onWheel.fresh = true;
+    }, 60);
+
+    const onKey = (e) => {
+      if (!canHijack()) return;
+      if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
+      const k = e.key;
+      if (k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey)) {
+        e.preventDefault();
+        move(1);
+      } else if (k === "ArrowUp" || k === "PageUp" || (k === " " && e.shiftKey)) {
+        e.preventDefault();
+        move(-1);
+      } else if (k === "Home") {
+        e.preventDefault();
+        computePositions();
+        goTo(0);
+      } else if (k === "End") {
+        e.preventDefault();
+        computePositions();
+        goTo(positions.length - 1);
+      }
+    };
+
+    let touchY = null;
+    const onTouchStart = (e) => {
+      touchY = e.touches[0].clientY;
+    };
+    const onTouchMove = (e) => {
+      if (canHijack() && e.cancelable) e.preventDefault();
+    };
+    const onTouchEnd = (e) => {
+      if (touchY === null || !canHijack()) return;
+      const dy = touchY - e.changedTouches[0].clientY;
+      touchY = null;
+      if (Math.abs(dy) > 40) move(dy > 0 ? 1 : -1);
+    };
+
+    // dragging the scrollbar / anchor jumps: settle onto the nearest slide, never half-way
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
+      if (animating || !canHijack()) return;
+      clearTimeout(settle);
+      settle = setTimeout(() => {
+        computePositions();
+        goTo(current());
+      }, 160);
     };
+
     layout();
+    computePositions();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", layout);
-    const t = setTimeout(layout, 600);
+    window.addEventListener("resize", () => {
+      layout();
+      computePositions();
+    });
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", onTouchEnd, { passive: true });
+    const t = setTimeout(() => {
+      layout();
+      computePositions();
+    }, 600);
     return () => {
       clearTimeout(t);
+      clearTimeout(settle);
+      clearInterval(quiet);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", layout);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("touchend", onTouchEnd);
       root.classList.remove("stack");
       slides.forEach((el) => {
         el.style.top = "";
