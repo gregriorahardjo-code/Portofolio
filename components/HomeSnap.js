@@ -53,6 +53,8 @@ export default function HomeSnap() {
         // progress 0 -> 1 as the next card travels from the bottom edge to the top
         const p = Math.min(1, Math.max(0, 1 - top / vh));
         el.style.setProperty("--p", p.toFixed(3));
+        el.classList.toggle("covered", p >= 0.999); // hidden behind the next card: skip painting it
+        el.classList.toggle("moving", p > 0 && p < 0.999);
       });
     };
 
@@ -130,6 +132,9 @@ export default function HomeSnap() {
         queued = id;
         return true;
       }
+      // far away: skip the slides in between and slide in from the neighbour
+      const from = current();
+      if (canHijack() && Math.abs(i - from) > 1) window.scrollTo(0, positions[i > from ? i - 1 : i + 1]);
       goTo(i);
       return true;
     };
@@ -263,6 +268,7 @@ export default function HomeSnap() {
       slides.forEach((el) => {
         el.style.top = "";
         el.style.removeProperty("--p");
+        el.classList.remove("covered", "moving");
       });
     };
   }, []);

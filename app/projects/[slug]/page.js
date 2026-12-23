@@ -1,3 +1,4 @@
+import Title from "../../../components/Title";
 import HornTuner from "../../../components/HornTuner";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -36,7 +37,9 @@ export default function CaseStudyPage({ params }) {
           <p className="eyebrow">
             Project {study.num} · {study.category}
           </p>
-          <h1>{study.title}</h1>
+          <h1>
+            <Title>{study.title}</Title>
+          </h1>
           <p className="tagline">{study.tagline}</p>
         </Reveal>
 

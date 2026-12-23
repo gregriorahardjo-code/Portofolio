@@ -21,7 +21,7 @@ export default function ProjectTile({ p }) {
         <p className="meta">
           {p.org} · {p.date}
         </p>
-        <h3>{p.title}</h3>
+        <h2>{p.title}</h2>
         <p>{p.blurb}</p>
       </div>
     </Spot>

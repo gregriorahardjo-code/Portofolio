@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
+import Title from "./Title";
 import LoopClip from "./LoopClip";
 
 export default function ProjectSlide({ p }) {
@@ -25,13 +26,14 @@ export default function ProjectSlide({ p }) {
             ) : (
               <span>{p.short}</span>
             )}
-            {!p.clip && <b className="ps-num">{p.num}</b>}
           </Link>
           <div className="ps-info">
             <p className="eyebrow">
               {p.org} · {p.date}
             </p>
-            <h2>{p.title}</h2>
+            <h2>
+              <Title>{p.title}</Title>
+            </h2>
             <p className="ps-blurb">{p.blurb}</p>
             <div className="chips">
               {p.tags.map((t) => (

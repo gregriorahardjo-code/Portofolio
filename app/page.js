@@ -2,7 +2,8 @@ import HeroCanvas from "../components/HeroCanvas";
 import HeroPhoto from "../components/HeroPhoto";
 import TextRotator from "../components/TextRotator";
 import Counter from "../components/Counter";
-import Marquee from "../components/Marquee";
+import SkillMap from "../components/SkillMap";
+import EmailButtons from "../components/EmailButtons";
 import Spot from "../components/Spot";
 import Reveal from "../components/Reveal";
 import HomeSnap from "../components/HomeSnap";
@@ -11,7 +12,7 @@ import ProjectSlide from "../components/ProjectSlide";
 import ProjectIndex from "../components/ProjectIndex";
 import HornTuner from "../components/HornTuner";
 import TimelineItem from "../components/TimelineItem";
-import { software, labFab, ansysTypes, clubs, education, experience, leadership, publications } from "../lib/site";
+import { education, experience, leadership, publications } from "../lib/site";
 import { projectsIndex, heroStats, roles } from "../lib/projectsIndex";
 
 const mainProjects = projectsIndex.slice(0, 10);
@@ -171,55 +172,9 @@ export default function Home() {
         <div className="wrap">
           <Reveal>
             <p className="eyebrow">Skills</p>
-            <h2 className="section-title">Tools &amp; methods</h2>
+            <h2 className="section-title">Skills, and where I used them</h2>
           </Reveal>
-          <Marquee items={[...software, ...labFab]} />
-          <Reveal className="skills-grid">
-            <Spot>
-              <div className="card-body">
-                <h3>Software</h3>
-                <div className="chips">
-                  {software.map((s) => (
-                    <span className="chip" key={s}>
-                      {s}
-                    </span>
-                  ))}
-                </div>
-                <p className="sub">ANSYS analyses</p>
-                <div className="chips">
-                  {ansysTypes.map((s) => (
-                    <span className="chip alt" key={s}>
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </Spot>
-            <Spot>
-              <div className="card-body">
-                <h3>Lab &amp; fabrication</h3>
-                <div className="chips">
-                  {labFab.map((s) => (
-                    <span className="chip" key={s}>
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </Spot>
-            <Spot>
-              <div className="card-body">
-                <h3>Clubs</h3>
-                <div className="chips">
-                  {clubs.map((s) => (
-                    <span className="chip" key={s}>
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </Spot>
-          </Reveal>
+          <SkillMap />
         </div>
       </section>
 
@@ -258,14 +213,7 @@ export default function Home() {
               Open to internships and research opportunities in manufacturing, materials, and design. Email is the
               fastest way to reach me.
             </p>
-            <div className="actions">
-              <a href="mailto:rahardjo_1207@tamu.edu" className="btn primary">
-                rahardjo_1207@tamu.edu
-              </a>
-              <a href="https://www.linkedin.com/in/gregorio-rahardjo" className="btn" target="_blank" rel="noreferrer">
-                LinkedIn ↗
-              </a>
-            </div>
+            <EmailButtons />
           </Reveal>
         </div>
       </section>

@@ -39,7 +39,10 @@ export default function RootLayout({ children }) {
         <ScrollProgress />
         <CursorGlow />
         <Nav />
-        {children}
+        <main>{children}</main>
+        <noscript>
+          <style>{`.reveal,.reveal-stagger>*{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <footer>
           <div className="wrap">
             <span>© {new Date().getFullYear()} Gregorio Rahardjo</span>

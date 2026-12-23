@@ -5,7 +5,7 @@
   --surface-raised: rgba(255, 255, 255, 0.06);
   --ink: #e9edf3;
   --muted: #8d96a5;
-  --faint: #5b6372;
+  --faint: #868fa0;
   --accent: #38e1ff;
   --accent-2: #7c6cff;
   --accent-soft: rgba(56, 225, 255, 0.12);
@@ -928,7 +928,7 @@ section.tight {
     var(--bg-2);
 }
 
-.cta h2 {
+.cta h1, .cta h2 {
   font-size: clamp(2.2rem, 5.5vw, 4rem);
   margin-bottom: 1rem;
 }
@@ -1258,7 +1258,7 @@ html.snap { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
 .tile .cover b { position: absolute; left: 12px; top: 8px; font-family: var(--font-display); font-size: 1.6rem; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.7); }
 .tile .body { padding: 1.1rem 1.3rem 1.4rem; }
 .tile .meta { margin: 0 0 0.3rem; font-size: 0.75rem; font-weight: 700; color: var(--accent); }
-.tile h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.tile h2 { font-size: 1.1rem; margin-bottom: 0.5rem; }
 .tile .body p:last-child { margin: 0; color: var(--muted); font-size: 0.9rem; }
 
 /* --- skills / publications --- */
@@ -1555,3 +1555,30 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .tuner-row { margin-bottom: 0.5rem; }
   .tuner-panel .tuner-msg { margin: 0.4rem 0 0.5rem; }
 }
+
+/* v8: skill map, readable labels */
+.tile .cover b { background: rgba(6, 7, 10, 0.78); padding: 0.15rem 0.6rem; border-radius: 8px; text-shadow: none; }
+.tile .body h2 { font-size: 1.1rem; margin: 0 0 0.4rem; }
+.skillmap { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+.skillmap h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+.skillmap ul { list-style: none; margin: 0; padding: 0; }
+.skillmap li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 46px; border-bottom: 1px solid var(--line); font-weight: 600; }
+.proof { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.4rem; }
+.proof a { font-size: 0.86rem; font-weight: 500; color: var(--accent); border: 1px solid rgba(56, 225, 255, 0.28); border-radius: 999px; padding: 0.2rem 0.75rem; transition: background 0.2s, color 0.2s; }
+.proof a:hover { background: var(--accent); color: #031016; }
+.skill-extra { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 3.5rem; margin: 1.6rem 0 0; }
+.skill-extra dt { color: var(--muted); font-size: 0.9rem; }
+.skill-extra dd { margin: 0.2rem 0 0; }
+.btn.email { text-transform: none; letter-spacing: 0.01em; }
+button.btn { cursor: pointer; }
+@media (max-width: 860px) {
+  .skillmap, .skill-extra { grid-template-columns: 1fr; gap: 2rem; }
+  .skill-extra { gap: 1.2rem; }
+  .skillmap li { padding: 0.5rem 0; }
+}
+
+/* only the card being thrown back needs the dim/scale effect */
+html.stack .slide:not(.moving) { filter: none; transform: none; }
+html.stack .slide.covered { opacity: 0; }
+/* content travels up with its card instead of appearing after it lands */
+html.stack .slide .reveal { opacity: 1; transition: none; }
