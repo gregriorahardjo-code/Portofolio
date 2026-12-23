@@ -28,7 +28,7 @@ export default function SlideDots({ slides }) {
           className={i === active ? "on" : ""}
           aria-label={s.label}
           title={s.label}
-          onClick={() => document.getElementById(s.id)?.scrollIntoView({ behavior: "smooth" })}
+          onClick={() => window.dispatchEvent(new CustomEvent("goto-slide", { detail: s.id }))}
         >
           <span>{s.label}</span>
         </button>

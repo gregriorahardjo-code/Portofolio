@@ -115,6 +115,30 @@ export default function HomeSnap() {
       goTo(current() + dir);
     };
 
+    // jump to a slide by id (nav links, dots, buttons) using the same hard-stop animation
+    const goToId = (id) => {
+      const i = slides.findIndex((el) => el.id === id);
+      if (i < 0) return false;
+      computePositions();
+      if (animating) return true;
+      goTo(i);
+      return true;
+    };
+
+    const onClick = (e) => {
+      const a = e.target.closest && e.target.closest("a[href]");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
+      const href = a.getAttribute("href") || "";
+      const m = href.match(/^(?:\/)?#([\w-]+)$/);
+      if (!m) return;
+      if (goToId(m[1])) {
+        e.preventDefault();
+        e.stopPropagation();
+        document.querySelector(".site-nav ul")?.classList.remove("open");
+      }
+    };
+    const onGoto = (e) => goToId(e.detail);
+
     const onWheel = (e) => {
       if (!canHijack()) return;
       if (e.ctrlKey) return; // pinch zoom
@@ -191,6 +215,8 @@ export default function HomeSnap() {
       computePositions();
     });
     window.addEventListener("wheel", onWheel, { passive: false });
+    document.addEventListener("click", onClick, true);
+    window.addEventListener("goto-slide", onGoto);
     window.addEventListener("keydown", onKey);
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: false });
@@ -199,6 +225,12 @@ export default function HomeSnap() {
     const t = setTimeout(() => {
       layout();
       computePositions();
+      // arrived from another page with a #hash (e.g. /#projects)
+      const h = window.location.hash.replace("#", "");
+      if (h && canHijack()) {
+        const i = slides.findIndex((el) => el.id === h);
+        if (i >= 0) window.scrollTo(0, positions[i]);
+      }
     }, 600);
     return () => {
       clearTimeout(t);
@@ -206,6 +238,8 @@ export default function HomeSnap() {
       clearInterval(quiet);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("wheel", onWheel);
+      document.removeEventListener("click", onClick, true);
+      window.removeEventListener("goto-slide", onGoto);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
