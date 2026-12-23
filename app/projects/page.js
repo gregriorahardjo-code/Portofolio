@@ -2,7 +2,7 @@ import ProjectTile from "../../components/ProjectTile";
 import Reveal from "../../components/Reveal";
 import { projectsIndex } from "../../lib/projectsIndex";
 
-export const metadata = { title: "Projects — Gregorio Rahardjo" };
+export const metadata = { title: "Projects" };
 
 export default function Projects() {
   return (

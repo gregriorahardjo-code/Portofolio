@@ -1,6 +1,6 @@
 import Reveal from "../../components/Reveal";
 
-export const metadata = { title: "Contact — Gregorio Rahardjo" };
+export const metadata = { title: "Contact" };
 
 export default function Contact() {
   return (

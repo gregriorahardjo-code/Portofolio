@@ -1,7 +1,7 @@
 import Reveal from "../../components/Reveal";
 import Spot from "../../components/Spot";
 
-export const metadata = { title: "About — Gregorio Rahardjo" };
+export const metadata = { title: "About" };
 
 export default function About() {
   return (

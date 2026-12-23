@@ -4,12 +4,19 @@ import Reveal from "./Reveal";
 export default function ProjectSlide({ p }) {
   return (
     <section className="slide project-slide" id={`project-${p.num}`}>
+      <span className="ghost-num" aria-hidden="true">
+        {p.num}
+      </span>
       <div className="wrap">
         <Reveal className="ps-grid">
           <Link href={p.href} className={`ps-cover ${p.cover ? "" : "blank"}`}>
             {p.cover ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={p.cover} alt={p.title} />
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="bg" src={p.cover} alt="" aria-hidden="true" loading="lazy" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="fg" src={p.cover} alt={p.title} loading="lazy" />
+              </>
             ) : (
               <span>{p.short}</span>
             )}

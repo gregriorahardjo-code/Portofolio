@@ -1,6 +1,8 @@
 import { Comfortaa, Nunito } from "next/font/google";
 import "./globals.css";
 import Nav from "../components/Nav";
+import ScrollProgress from "../components/ScrollProgress";
+import CursorGlow from "../components/CursorGlow";
 
 const display = Comfortaa({
   subsets: ["latin"],
@@ -14,15 +16,36 @@ const body = Nunito({
   variable: "--font-body",
 });
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "https://portofolio.vercel.app";
+
 export const metadata = {
-  title: "Gregorio Rahardjo | Mechanical Engineer",
-  description: "Mechanical engineering portfolio: research, manufacturing, and design.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Gregorio Rahardjo | Mechanical Engineer",
+    template: "%s | Gregorio Rahardjo",
+  },
+  description:
+    "Mechanical engineering student at Texas A&M. Research at Oak Ridge National Laboratory and the ACTOR Lab, satellite structures, composites, manufacturing, and an autonomous surgical light.",
+  openGraph: {
+    title: "Gregorio Rahardjo | Mechanical Engineer",
+    description:
+      "Research, composites, satellite structures, and manufacturing. Portfolio of Gregorio Rahardjo, Texas A&M Mechanical Engineering.",
+    type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Gregorio Rahardjo, Mechanical Engineer" }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
+
+export const viewport = { themeColor: "#06070a" };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
+        <ScrollProgress />
+        <CursorGlow />
         <Nav />
         {children}
         <footer>

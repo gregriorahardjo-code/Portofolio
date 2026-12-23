@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }) {
   const s = getCaseStudy(params.slug);
-  return { title: s ? `${s.title} — Gregorio Rahardjo` : "Project" };
+  return { title: s ? s.title : "Project", description: s ? s.tagline : undefined };
 }
 
 export default function CaseStudyPage({ params }) {
