@@ -4,7 +4,7 @@ export default function VideoGallery({ slug, videos }) {
     <div className="gallery-grid">
       {videos.map((v) => (
         <figure key={v.src}>
-          <video controls preload="metadata" playsInline>
+          <video controls preload="none" playsInline poster={`/projects/${slug}/${v.src.replace(/\.mp4$/, ".poster.jpg")}`}>
             <source src={`/projects/${slug}/${v.src}`} type="video/mp4" />
           </video>
           <figcaption>{v.caption}</figcaption>

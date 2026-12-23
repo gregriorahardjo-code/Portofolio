@@ -7,6 +7,8 @@ import CaseSections from "../../../components/CaseSections";
 import PdfEmbed from "../../../components/PdfEmbed";
 import Reveal from "../../../components/Reveal";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return caseStudies.map((c) => ({ slug: c.slug }));
 }
@@ -47,7 +49,7 @@ export default function CaseStudyPage({ params }) {
         {study.mainVideo && (
           <Reveal className="case-section">
             <h2>Demo</h2>
-            <video controls preload="metadata" playsInline className="main-video">
+            <video controls preload="none" playsInline poster="/previews/iris-demo.jpg" className="main-video">
               <source src={study.mainVideo.src} type="video/mp4" />
             </video>
           </Reveal>
@@ -58,7 +60,7 @@ export default function CaseStudyPage({ params }) {
         {study.pdfs &&
           study.pdfs.map((f) => (
             <Reveal key={f.src} className="case-section">
-              <PdfEmbed title={f.title} src={f.src} />
+              <PdfEmbed title={f.title} src={f.src} preview={f.preview} />
             </Reveal>
           ))}
 

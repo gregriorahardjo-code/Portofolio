@@ -13,8 +13,8 @@ import TimelineItem from "../components/TimelineItem";
 import { software, labFab, ansysTypes, clubs, education, experience, leadership, publications } from "../lib/site";
 import { projectsIndex, heroStats, roles } from "../lib/projectsIndex";
 
-const mainProjects = projectsIndex.slice(0, 8);
-const moreProjects = projectsIndex.slice(8);
+const mainProjects = projectsIndex.slice(0, 10);
+const moreProjects = projectsIndex.slice(10);
 
 const slides = [
   { id: "top", label: "Home" },
@@ -133,7 +133,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- 5-12. projects ---------- */}
+      {/* ---------- 5-14. projects ---------- */}
       {mainProjects.map((p) => (
         <ProjectSlide key={p.num} p={p} />
       ))}

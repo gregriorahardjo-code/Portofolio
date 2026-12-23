@@ -1,34 +1,20 @@
-export default function PdfEmbed({ title, src }) {
+// Desktop: PDF shown in the page. Phones: tap the first-page preview to open it.
+export default function PdfEmbed({ title, src, preview }) {
   return (
-    <div style={{ marginBottom: "2rem" }}>
-      {title && (
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "baseline",
-            marginBottom: "0.6rem",
-          }}
-        >
-          <p className="eyebrow" style={{ margin: 0 }}>
-            {title}
-          </p>
-          <a href={src} download className="mono" style={{ fontSize: "12px", color: "var(--muted)" }}>
-            download ↓
-          </a>
-        </div>
+    <div className="pdf">
+      <div className="pdf-head">
+        <h3>{title}</h3>
+        <a href={src} target="_blank" rel="noopener noreferrer">
+          Open full screen ↗
+        </a>
+      </div>
+      <iframe src={src} title={title || "PDF preview"} loading="lazy" />
+      {preview && (
+        <a className="pdf-preview" href={src} target="_blank" rel="noopener noreferrer">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={preview} alt={`First page of ${title}`} loading="lazy" />
+        </a>
       )}
-      <iframe
-        src={src}
-        title={title || "PDF preview"}
-        width="100%"
-        height="700"
-        style={{
-          border: "1px solid var(--line)",
-          borderRadius: "var(--radius)",
-          background: "var(--surface)",
-        }}
-      />
     </div>
   );
 }
