@@ -2,20 +2,33 @@
 
 import { useEffect, useState } from "react";
 
+// Typewriter: types a line letter by letter, pauses, backspaces it, then types the next.
 export default function TextRotator({ items }) {
   const [i, setI] = useState(0);
+  const [n, setN] = useState(0); // characters showing
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    const id = setInterval(() => setI((n) => (n + 1) % items.length), 2800);
-    return () => clearInterval(id);
-  }, [items.length]);
+    const full = items[i];
+    let delay = deleting ? 28 : 65;
+    if (!deleting && n === full.length) delay = 1700; // hold the finished line
+    if (deleting && n === 0) delay = 350;
+    const id = setTimeout(() => {
+      if (!deleting && n < full.length) setN(n + 1);
+      else if (!deleting) setDeleting(true);
+      else if (n > 0) setN(n - 1);
+      else {
+        setDeleting(false);
+        setI((i + 1) % items.length);
+      }
+    }, delay);
+    return () => clearTimeout(id);
+  }, [n, deleting, i, items]);
 
   return (
-    <div className="rotator" aria-live="polite">
+    <div className="rotator" aria-label={items[i]}>
       <span className="prompt">&gt;</span>
-      <span className="word" key={i}>
-        {items[i]}
-      </span>
+      <span className="word">{items[i].slice(0, n)}</span>
       <span className="caret" />
     </div>
   );

@@ -27,7 +27,7 @@ export default function Nav() {
   return (
     <nav className={`site-nav ${scrolled || open ? "scrolled" : ""}`}>
       <div className="wrap row">
-        <Link href="/" className="mark" onClick={() => setOpen(false)}>
+        <Link href="/#top" className="mark" onClick={() => setOpen(false)}>
           <span className="dot" />
           Gregorio Rahardjo <span className="logo-role">| Mechanical Engineer</span>
         </Link>
