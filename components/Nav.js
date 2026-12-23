@@ -29,7 +29,7 @@ export default function Nav() {
       <div className="wrap row">
         <Link href="/" className="mark" onClick={() => setOpen(false)}>
           <span className="dot" />
-          g.rahardjo
+          Gregorio Rahardjo <span className="logo-role">| Mechanical Engineer</span>
         </Link>
         <button className="nav-toggle" aria-label="Toggle menu" onClick={() => setOpen((o) => !o)}>
           {open ? "✕" : "☰"}

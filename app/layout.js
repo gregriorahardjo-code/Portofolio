@@ -15,7 +15,7 @@ const body = Nunito({
 });
 
 export const metadata = {
-  title: "Gregorio Rahardjo — Portfolio",
+  title: "Gregorio Rahardjo | Mechanical Engineer",
   description: "Mechanical engineering portfolio: research, manufacturing, and design.",
 };
 

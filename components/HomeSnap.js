@@ -14,9 +14,28 @@ export default function HomeSnap() {
 
     const layout = () => {
       const vh = window.innerHeight;
+      const desktop = window.innerWidth > 860;
       slides.forEach((el) => {
+        const wrap = el.querySelector(":scope > .wrap");
+        // reset any earlier fit
         el.style.top = "0px";
-        // taller than the screen: stick when its bottom edge reaches the bottom
+        if (wrap) {
+          wrap.style.transform = "";
+          wrap.style.height = "";
+          wrap.style.transformOrigin = "";
+        }
+        if (desktop && wrap) {
+          // shrink the content just enough that every slide fits one screen exactly
+          const cs = getComputedStyle(el);
+          const avail = vh - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+          const h = wrap.offsetHeight;
+          if (h > avail) {
+            const k = Math.max(0.55, avail / h);
+            wrap.style.height = `${avail}px`;
+            wrap.style.transformOrigin = "top center";
+            wrap.style.transform = `scale(${k})`;
+          }
+        }
         const h = el.offsetHeight;
         el.style.top = h > vh ? `${vh - h}px` : "0px";
       });
@@ -45,7 +64,7 @@ export default function HomeSnap() {
 
     const canHijack = () => {
       const vh = window.innerHeight;
-      return slides.every((el) => el.offsetHeight <= vh + 2);
+      return window.innerWidth > 860 && slides.every((el) => el.offsetHeight <= vh + 2);
     };
 
     const computePositions = () => {
@@ -176,6 +195,7 @@ export default function HomeSnap() {
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: false });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
+    window.addEventListener("load", layout);
     const t = setTimeout(() => {
       layout();
       computePositions();
