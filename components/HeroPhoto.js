@@ -36,12 +36,6 @@ export default function HeroPhoto() {
       <span className="corner tr" />
       <span className="corner bl" />
       <span className="corner br" />
-      <div className="readout">
-        <span>
-          <b>●</b> img_{String(index + 1).padStart(2, "0")}/{String(IMAGES.length).padStart(2, "0")}
-        </span>
-        <span>College Station, TX</span>
-      </div>
     </div>
   );
 }
