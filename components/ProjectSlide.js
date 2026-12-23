@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
+import LoopClip from "./LoopClip";
 
 export default function ProjectSlide({ p }) {
   return (
@@ -13,14 +14,18 @@ export default function ProjectSlide({ p }) {
             {p.cover ? (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="bg" src={p.cover} alt="" aria-hidden="true" loading="lazy" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="fg" src={p.cover} alt={p.title} loading="lazy" />
+                <img className="bg" src={p.clipPoster || p.cover} alt="" aria-hidden="true" loading="lazy" />
+                {p.clip ? (
+                  <LoopClip src={p.clip} poster={p.clipPoster} label={p.title} />
+                ) : (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="fg" src={p.cover} alt={p.title} loading="lazy" />
+                )}
               </>
             ) : (
               <span>{p.short}</span>
             )}
-            <b className="ps-num">{p.num}</b>
+            {!p.clip && <b className="ps-num">{p.num}</b>}
           </Link>
           <div className="ps-info">
             <p className="eyebrow">

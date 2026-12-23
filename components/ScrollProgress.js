@@ -11,7 +11,7 @@ export default function ScrollProgress() {
       raf = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const p = max > 0 ? Math.min(1, window.scrollY / max) : 0;
-      if (ref.current) ref.current.style.transform = `scaleX(${p})`;
+      if (ref.current) ref.current.style.setProperty("--sp", p);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);

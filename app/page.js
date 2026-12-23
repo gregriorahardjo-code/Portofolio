@@ -8,21 +8,23 @@ import Reveal from "../components/Reveal";
 import HomeSnap from "../components/HomeSnap";
 import SlideDots from "../components/SlideDots";
 import ProjectSlide from "../components/ProjectSlide";
-import ProjectTile from "../components/ProjectTile";
+import ProjectIndex from "../components/ProjectIndex";
+import HornTuner from "../components/HornTuner";
 import TimelineItem from "../components/TimelineItem";
 import { software, labFab, ansysTypes, clubs, education, experience, leadership, publications } from "../lib/site";
 import { projectsIndex, heroStats, roles } from "../lib/projectsIndex";
 
 const mainProjects = projectsIndex.slice(0, 10);
-const moreProjects = projectsIndex.slice(10);
 
 const slides = [
   { id: "top", label: "Home" },
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "experience-2", label: "More experience" },
-  ...mainProjects.map((p) => ({ id: `project-${p.num}`, label: p.title })),
-  { id: "more-projects", label: "More projects" },
+  { id: "projects", label: "All projects" },
+  { id: "project-01", label: mainProjects[0].title },
+  { id: "tune", label: "Tune the horn" },
+  ...mainProjects.slice(1).map((p) => ({ id: `project-${p.num}`, label: p.title })),
   { id: "skills", label: "Skills" },
   { id: "publications", label: "Publications" },
   { id: "contact", label: "Contact" },
@@ -50,7 +52,7 @@ export default function Home() {
               </h1>
               <TextRotator items={roles} />
               <div className="hero-actions">
-                <a href="#project-01" className="btn primary">
+                <a href="#projects" className="btn primary">
                   View projects →
                 </a>
                 <a href="#contact" className="btn">
@@ -133,29 +135,36 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- 5-14. projects ---------- */}
-      {mainProjects.map((p) => (
-        <ProjectSlide key={p.num} p={p} />
-      ))}
-
-      <section className="slide" id="more-projects">
+      {/* ---------- projects ---------- */}
+      <section className="slide" id="projects">
         <div className="wrap">
           <Reveal>
-            <p className="eyebrow">More</p>
-            <h2 className="section-title">Other projects</h2>
+            <p className="eyebrow">Projects</p>
+            <h2 className="section-title">All projects at a glance</h2>
           </Reveal>
-          <Reveal className="tile-grid">
-            {moreProjects.map((p) => (
-              <ProjectTile key={p.num} p={p} />
-            ))}
-          </Reveal>
-          <Reveal style={{ marginTop: "2rem" }}>
-            <a href="/projects" className="btn">
-              Browse all projects →
-            </a>
-          </Reveal>
+          <ProjectIndex projects={projectsIndex} />
         </div>
       </section>
+
+      <ProjectSlide p={mainProjects[0]} />
+
+      <section className="slide" id="tune">
+        <div className="wrap">
+          <Reveal>
+            <p className="eyebrow">Try it</p>
+            <h2 className="section-title">Tune the horn to 20,000 Hz</h2>
+            <p className="lead">
+              The test machine shakes 20,000 times a second. The horn only passes that on if it naturally rings at the
+              same speed.
+            </p>
+          </Reveal>
+          <HornTuner />
+        </div>
+      </section>
+
+      {mainProjects.slice(1).map((p) => (
+        <ProjectSlide key={p.num} p={p} />
+      ))}
 
       {/* ---------- skills ---------- */}
       <section className="slide" id="skills">

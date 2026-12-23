@@ -1,3 +1,4 @@
+import HornTuner from "../../../components/HornTuner";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { caseStudies, getCaseStudy } from "../../../lib/caseStudies";
@@ -56,6 +57,13 @@ export default function CaseStudyPage({ params }) {
         )}
 
         <CaseSections slug={study.slug} sections={study.sections} />
+
+        {study.slug === "ultrasonic-horn" && (
+          <Reveal className="case-section">
+            <h2>Try tuning one</h2>
+            <HornTuner />
+          </Reveal>
+        )}
 
         {study.pdfs &&
           study.pdfs.map((f) => (

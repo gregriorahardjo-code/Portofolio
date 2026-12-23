@@ -58,6 +58,7 @@ export default function HomeSnap() {
 
     // ---------- hard-stop paging: one gesture = exactly one slide ----------
     let animating = false;
+    let queued = null; // a link clicked mid-slide runs as soon as the slide lands
     let lastWheel = 0;
     let settle = 0;
     let positions = [];
@@ -104,6 +105,11 @@ export default function HomeSnap() {
         else {
           animating = false;
           lastWheel = performance.now();
+          if (queued) {
+            const id = queued;
+            queued = null;
+            goToId(id);
+          }
         }
       };
       requestAnimationFrame(step);
@@ -120,7 +126,10 @@ export default function HomeSnap() {
       const i = slides.findIndex((el) => el.id === id);
       if (i < 0) return false;
       computePositions();
-      if (animating) return true;
+      if (animating) {
+        queued = id;
+        return true;
+      }
       goTo(i);
       return true;
     };
@@ -183,11 +192,13 @@ export default function HomeSnap() {
     };
 
     let touchY = null;
+    // let sliders be dragged by finger without changing slide
+    const onSlider = (e) => e.target.closest && e.target.closest('input[type="range"]');
     const onTouchStart = (e) => {
-      touchY = e.touches[0].clientY;
+      touchY = onSlider(e) ? null : e.touches[0].clientY;
     };
     const onTouchMove = (e) => {
-      if (canHijack() && e.cancelable) e.preventDefault();
+      if (!onSlider(e) && canHijack() && e.cancelable) e.preventDefault();
     };
     const onTouchEnd = (e) => {
       if (touchY === null || !canHijack()) return;
@@ -222,6 +233,10 @@ export default function HomeSnap() {
     window.addEventListener("touchmove", onTouchMove, { passive: false });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
     window.addEventListener("load", layout);
+    document.fonts?.ready.then(() => {
+      layout();
+      computePositions();
+    });
     const t = setTimeout(() => {
       layout();
       computePositions();

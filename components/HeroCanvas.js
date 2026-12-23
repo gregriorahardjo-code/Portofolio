@@ -1,121 +1,93 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { drawHorn, solveHorn } from "../lib/horn";
 
-// Interactive particle network: nodes drift, connect when close,
-// and are gently pulled toward the cursor.
+// The titanium horn from project 01, vibrating in its real mode shape (motion exaggerated).
+const BACK = 62.45;
+const TIP = 63;
+
 export default function HeroCanvas() {
   const ref = useRef(null);
-
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const sol = solveHorn(BACK, TIP, 2);
     let w = 0;
     let h = 0;
-    let nodes = [];
     let raf = 0;
     let running = true;
-    const mouse = { x: -9999, y: -9999 };
-    const LINK = 130;
+    let lean = 0;
+    let target = 0;
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = canvas.getBoundingClientRect();
-      w = rect.width;
-      h = rect.height;
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(95, Math.floor((w * h) / 14000));
-      nodes = Array.from({ length: count }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        r: Math.random() * 1.4 + 0.6,
-      }));
     };
-
-    const draw = () => {
+    const paint = (t) => {
       ctx.clearRect(0, 0, w, h);
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        if (!reduce) {
-          const dx = mouse.x - a.x;
-          const dy = mouse.y - a.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < 22000) {
-            a.vx += (dx / 900) * 0.02;
-            a.vy += (dy / 900) * 0.02;
-          }
-          a.vx *= 0.995;
-          a.vy *= 0.995;
-          a.x += a.vx;
-          a.y += a.vy;
-          if (a.x < 0 || a.x > w) a.vx *= -1;
-          if (a.y < 0 || a.y > h) a.vy *= -1;
-        }
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const d = Math.sqrt(dx * dx + dy * dy);
-          if (d < LINK) {
-            ctx.strokeStyle = `rgba(56,225,255,${(1 - d / LINK) * 0.28})`;
-            ctx.lineWidth = 0.7;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-        ctx.fillStyle = "rgba(140,200,255,0.8)";
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      if (running && !reduce) raf = requestAnimationFrame(draw);
+      lean += (target - lean) * 0.05;
+      const small = w < 860;
+      const len = small ? w * 1.25 : w * 0.76;
+      drawHorn(ctx, {
+        cx: small ? w * 0.42 : w * 0.185,
+        cy: small ? h * 0.3 : h * 0.62,
+        scale: len / sol.length,
+        unit: small ? 46 : Math.min(h * 0.17, w * 0.085),
+        back: BACK,
+        ratio: 2,
+        sol,
+        phase: t / 420,
+        amp: small ? 14 : 26,
+        spin: t / 5200 + lean,
+        tilt: -0.2,
+        alpha: small ? 0.26 : 0.46,
+      });
     };
-
+    const loop = (t) => {
+      paint(t);
+      if (running) raf = requestAnimationFrame(loop);
+    };
+    const onResize = () => {
+      resize();
+      if (reduce) paint(0);
+    };
     const onMove = (e) => {
-      const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
+      target = (e.clientX / window.innerWidth - 0.5) * 1.4;
     };
-    const onLeave = () => {
-      mouse.x = -9999;
-      mouse.y = -9999;
-    };
-
     resize();
-    draw();
-    window.addEventListener("resize", resize);
-    window.addEventListener("mousemove", onMove);
-    window.addEventListener("mouseout", onLeave);
+    if (reduce) paint(0);
+    else raf = requestAnimationFrame(loop);
+    window.addEventListener("resize", onResize);
+    window.addEventListener("pointermove", onMove, { passive: true });
 
-    // pause when the hero is off-screen
-    const io = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !running) {
+    // stop drawing once the hero is covered or the tab is hidden
+    const check = () => {
+      const on = !reduce && window.scrollY < h && !document.hidden;
+      if (on && !running) {
         running = true;
-        raf = requestAnimationFrame(draw);
-      } else if (!entry.isIntersecting) {
+        raf = requestAnimationFrame(loop);
+      } else if (!on && running) {
         running = false;
         cancelAnimationFrame(raf);
       }
-    });
-    io.observe(canvas);
-
+    };
+    window.addEventListener("scroll", check, { passive: true });
+    document.addEventListener("visibilitychange", check);
     return () => {
       running = false;
       cancelAnimationFrame(raf);
-      io.disconnect();
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("mousemove", onMove);
-      window.removeEventListener("mouseout", onLeave);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", check);
+      document.removeEventListener("visibilitychange", check);
     };
   }, []);
-
   return <canvas ref={ref} aria-hidden="true" />;
 }

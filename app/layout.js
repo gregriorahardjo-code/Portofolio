@@ -1,20 +1,12 @@
-import { Comfortaa, Nunito } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Nav from "../components/Nav";
 import ScrollProgress from "../components/ScrollProgress";
 import CursorGlow from "../components/CursorGlow";
 
-const display = Comfortaa({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-display",
-});
+const display = localFont({ src: "./fonts/comfortaa.woff2", weight: "300 700", variable: "--font-display", display: "swap" });
 
-const body = Nunito({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-body",
-});
+const body = localFont({ src: "./fonts/nunito.woff2", weight: "200 1000", variable: "--font-body", display: "swap" });
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
