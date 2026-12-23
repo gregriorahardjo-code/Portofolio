@@ -11,7 +11,7 @@ export default function DedMlModel() {
         <p className="eyebrow" style={{ marginBottom: "0.5rem" }}>
           project
         </p>
-        <h1 style={{ fontSize: "2rem", marginBottom: "2.5rem" }}>
+        <h1 >
           Additive Manufacturing Machine Learning Model
         </h1>
 

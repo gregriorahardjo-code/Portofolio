@@ -1,4 +1,4 @@
-import ProjectRow from "../../components/ProjectRow";
+import ProjectTile from "../../components/ProjectTile";
 import Reveal from "../../components/Reveal";
 import { projectsIndex } from "../../lib/projectsIndex";
 
@@ -9,12 +9,14 @@ export default function Projects() {
     <section className="detail">
       <div className="wrap">
         <Reveal>
-          <p className="eyebrow">archive</p>
+          <p className="eyebrow">Archive</p>
           <h1 className="section-title">All projects</h1>
         </Reveal>
-        <div className="proj-list">
+        <div className="tile-grid">
           {projectsIndex.map((p) => (
-            <ProjectRow key={p.num} p={p} />
+            <Reveal key={p.num}>
+              <ProjectTile p={p} />
+            </Reveal>
           ))}
         </div>
       </div>

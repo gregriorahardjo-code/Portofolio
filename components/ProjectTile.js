@@ -1,0 +1,25 @@
+import Link from "next/link";
+import Spot from "./Spot";
+
+export default function ProjectTile({ p }) {
+  return (
+    <Spot as={Link} href={p.href} className="tile">
+      <div className={`cover ${p.cover ? "" : "blank"}`}>
+        {p.cover ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={p.cover} alt={p.title} loading="lazy" />
+        ) : (
+          <span>{p.short}</span>
+        )}
+        <b>{p.num}</b>
+      </div>
+      <div className="body">
+        <p className="meta">
+          {p.org} · {p.date}
+        </p>
+        <h3>{p.title}</h3>
+        <p>{p.blurb}</p>
+      </div>
+    </Spot>
+  );
+}

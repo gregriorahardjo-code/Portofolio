@@ -5,11 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const links = [
-  { href: "/#experience", label: "experience" },
-  { href: "/#projects", label: "projects" },
-  { href: "/#skills", label: "skills" },
-  { href: "/about", label: "about" },
-  { href: "/#contact", label: "contact" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#project-01", label: "Projects" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/about", label: "About" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Nav() {

@@ -5,18 +5,37 @@ import Counter from "../components/Counter";
 import Marquee from "../components/Marquee";
 import Spot from "../components/Spot";
 import Reveal from "../components/Reveal";
-import ProjectRow from "../components/ProjectRow";
+import HomeSnap from "../components/HomeSnap";
+import SlideDots from "../components/SlideDots";
+import ProjectSlide from "../components/ProjectSlide";
+import ProjectTile from "../components/ProjectTile";
 import TimelineItem from "../components/TimelineItem";
-import { technicalSkills, manufacturingSkills, clubs, experience, leadership } from "../lib/site";
+import { software, labFab, ansysTypes, clubs, education, experience, leadership, publications } from "../lib/site";
 import { projectsIndex, heroStats, roles } from "../lib/projectsIndex";
 
-const featured = projectsIndex.slice(0, 6);
+const mainProjects = projectsIndex.slice(0, 8);
+const moreProjects = projectsIndex.slice(8);
+
+const slides = [
+  { id: "top", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "experience-2", label: "More experience" },
+  ...mainProjects.map((p) => ({ id: `project-${p.num}`, label: p.title })),
+  { id: "more-projects", label: "More projects" },
+  { id: "skills", label: "Skills" },
+  { id: "publications", label: "Publications" },
+  { id: "contact", label: "Contact" },
+];
 
 export default function Home() {
   return (
     <>
-      {/* ---------- hero ---------- */}
-      <header className="hero">
+      <HomeSnap />
+      <SlideDots slides={slides} />
+
+      {/* ---------- 1. hero ---------- */}
+      <header className="slide hero" id="top">
         <HeroCanvas />
         <div className="wrap">
           <div className="hero-grid">
@@ -31,10 +50,10 @@ export default function Home() {
               </h1>
               <TextRotator items={roles} />
               <div className="hero-actions">
-                <a href="/#projects" className="btn primary">
+                <a href="#project-01" className="btn primary">
                   View projects →
                 </a>
-                <a href="/#contact" className="btn">
+                <a href="#contact" className="btn">
                   Let&apos;s connect
                 </a>
               </div>
@@ -48,82 +67,167 @@ export default function Home() {
         </div>
       </header>
 
-      <Marquee items={[...technicalSkills, ...manufacturingSkills]} />
-
-      {/* ---------- stats ---------- */}
-      <section className="tight">
+      {/* ---------- 2. about ---------- */}
+      <section className="slide" id="about">
         <div className="wrap">
-          <Reveal className="stat-strip">
-            {heroStats.map((s) => (
-              <div key={s.label}>
-                <div className="num grad">
-                  <Counter {...s} />
+          <Reveal className="about-grid">
+            <div>
+              <p className="eyebrow">About</p>
+              <h2 className="section-title">
+                Building, testing, and <span className="grad">understanding</span> things.
+              </h2>
+              <p className="lead">
+                Howdy! I&apos;m a Mechanical Engineering student at Texas A&amp;M University, interested in
+                manufacturing optimization and material analysis. Through curiosity, hard work, and teamwork, I
+                believe anything is possible. I&apos;m eager to learn and contribute in these areas.
+              </p>
+              <Spot className="edu">
+                <div className="card-body">
+                  <p className="date">{education.date}</p>
+                  <h3>{education.degree}</h3>
+                  <p className="org">{education.school}</p>
+                  <p className="gpa">
+                    GPA <b>{education.gpa}</b>
+                  </p>
                 </div>
-                <div className="lbl">{s.label}</div>
-              </div>
-            ))}
+              </Spot>
+            </div>
+            <div className="stat-grid">
+              {heroStats.map((s) => (
+                <div key={s.label} className="stat-card">
+                  <p className="val grad">
+                    <Counter {...s} />
+                  </p>
+                  <p className="lab">{s.label}</p>
+                </div>
+              ))}
+            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* ---------- experience ---------- */}
-      <section id="experience">
+      {/* ---------- 3-4. experience ---------- */}
+      <section className="slide" id="experience">
         <div className="wrap">
           <Reveal>
-            <p className="eyebrow">01 / experience</p>
+            <p className="eyebrow">Experience</p>
             <h2 className="section-title">Where I&apos;ve worked</h2>
           </Reveal>
-          <div className="timeline">
-            {experience.map((e) => (
-              <TimelineItem key={e.role + e.org} {...e} />
-            ))}
-          </div>
+          <Reveal className="exp-grid">
+            <TimelineItem {...experience[0]} />
+            <TimelineItem {...experience[1]} />
+          </Reveal>
         </div>
       </section>
 
-      {/* ---------- projects ---------- */}
-      <section id="projects">
+      <section className="slide" id="experience-2">
         <div className="wrap">
           <Reveal>
-            <p className="eyebrow">02 / projects</p>
-            <h2 className="section-title">Selected work</h2>
+            <p className="eyebrow">Experience &amp; leadership</p>
+            <h2 className="section-title">Industry and Corps</h2>
           </Reveal>
-          <div className="proj-list">
-            {featured.map((p) => (
-              <ProjectRow key={p.num} p={p} />
+          <Reveal className="exp-grid">
+            <TimelineItem {...experience[2]} />
+            <TimelineItem {...leadership} />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------- 5-12. projects ---------- */}
+      {mainProjects.map((p) => (
+        <ProjectSlide key={p.num} p={p} />
+      ))}
+
+      <section className="slide" id="more-projects">
+        <div className="wrap">
+          <Reveal>
+            <p className="eyebrow">More</p>
+            <h2 className="section-title">Other projects</h2>
+          </Reveal>
+          <Reveal className="tile-grid">
+            {moreProjects.map((p) => (
+              <ProjectTile key={p.num} p={p} />
             ))}
-          </div>
-          <Reveal style={{ marginTop: "2.5rem", textAlign: "center" }}>
+          </Reveal>
+          <Reveal style={{ marginTop: "2rem" }}>
             <a href="/projects" className="btn">
-              View all {projectsIndex.length} projects →
+              Browse all projects →
             </a>
           </Reveal>
         </div>
       </section>
 
       {/* ---------- skills ---------- */}
-      <section id="skills">
+      <section className="slide" id="skills">
         <div className="wrap">
           <Reveal>
-            <p className="eyebrow">03 / skills</p>
+            <p className="eyebrow">Skills</p>
             <h2 className="section-title">Tools &amp; methods</h2>
           </Reveal>
-          <Reveal stagger className="skills-grid">
-            {[
-              { title: "Technical", items: technicalSkills },
-              { title: "Manufacturing", items: manufacturingSkills },
-              { title: "Involvement", items: clubs },
-            ].map((g) => (
-              <Spot key={g.title}>
+          <Marquee items={[...software, ...labFab]} />
+          <Reveal className="skills-grid">
+            <Spot>
+              <div className="card-body">
+                <h3>Software</h3>
+                <div className="chips">
+                  {software.map((s) => (
+                    <span className="chip" key={s}>
+                      {s}
+                    </span>
+                  ))}
+                </div>
+                <p className="sub">ANSYS analyses</p>
+                <div className="chips">
+                  {ansysTypes.map((s) => (
+                    <span className="chip alt" key={s}>
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Spot>
+            <Spot>
+              <div className="card-body">
+                <h3>Lab &amp; fabrication</h3>
+                <div className="chips">
+                  {labFab.map((s) => (
+                    <span className="chip" key={s}>
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Spot>
+            <Spot>
+              <div className="card-body">
+                <h3>Clubs</h3>
+                <div className="chips">
+                  {clubs.map((s) => (
+                    <span className="chip" key={s}>
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </Spot>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ---------- publications ---------- */}
+      <section className="slide" id="publications">
+        <div className="wrap" style={{ maxWidth: "980px" }}>
+          <Reveal>
+            <p className="eyebrow">Publications</p>
+            <h2 className="section-title">Research in progress</h2>
+          </Reveal>
+          <Reveal className="pub-list">
+            {publications.map((p) => (
+              <Spot key={p.title}>
                 <div className="card-body">
-                  <h3>{g.title}</h3>
-                  <div className="chips">
-                    {g.items.map((s) => (
-                      <span className="chip" key={s}>
-                        {s}
-                      </span>
-                    ))}
-                  </div>
+                  <span className="badge">Manuscript in progress</span>
+                  <h3>{p.title}</h3>
+                  <p className="org">{p.authors}</p>
                 </div>
               </Spot>
             ))}
@@ -131,27 +235,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- leadership ---------- */}
-      <section className="tight">
-        <div className="wrap">
-          <Reveal>
-            <p className="eyebrow">04 / leadership</p>
-            <h2 className="section-title">Leadership &amp; involvement</h2>
-          </Reveal>
-          <div className="timeline">
-            {leadership.map((l) => (
-              <TimelineItem key={l.role} {...l} />
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ---------- contact ---------- */}
-      <section id="contact">
+      <section className="slide" id="contact">
         <div className="wrap">
           <Reveal className="cta">
             <p className="eyebrow" style={{ justifyContent: "center" }}>
-              05 / contact
+              Contact
             </p>
             <h2>
               Let&apos;s <span className="grad">connect.</span>

@@ -1,72 +1,82 @@
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { caseStudies, getCaseStudy } from "../../../lib/caseStudies";
 import BackLink from "../../../components/BackLink";
 import StatRow from "../../../components/StatRow";
-import Gallery from "../../../components/Gallery";
-import VideoGallery from "../../../components/VideoGallery";
+import CaseSections from "../../../components/CaseSections";
+import PdfEmbed from "../../../components/PdfEmbed";
 import Reveal from "../../../components/Reveal";
 
-// "iris" has its own static route (app/projects/iris/page.js) which also
-// embeds the uploaded workshop-slides PDF and demo video, so it's excluded
-// here — the static route always takes precedence anyway.
 export function generateStaticParams() {
-  return caseStudies.filter((c) => c.slug !== "iris").map((c) => ({ slug: c.slug }));
+  return caseStudies.map((c) => ({ slug: c.slug }));
+}
+
+export function generateMetadata({ params }) {
+  const s = getCaseStudy(params.slug);
+  return { title: s ? `${s.title} — Gregorio Rahardjo` : "Project" };
 }
 
 export default function CaseStudyPage({ params }) {
   const study = getCaseStudy(params.slug);
   if (!study) notFound();
+  const i = caseStudies.indexOf(study);
+  const next = caseStudies[(i + 1) % caseStudies.length];
+  const prev = caseStudies[(i - 1 + caseStudies.length) % caseStudies.length];
 
   return (
     <section className="detail">
-      <div className="wrap" style={{ maxWidth: "900px" }}>
+      <div className="wrap" style={{ maxWidth: "980px" }}>
         <div style={{ marginBottom: "1.5rem" }}>
           <BackLink />
         </div>
-        <Reveal as="p" className="eyebrow" style={{ marginBottom: "0.5rem" }}>
-          {study.category}
+        <Reveal>
+          <p className="eyebrow">
+            Project {study.num} · {study.category}
+          </p>
+          <h1>{study.title}</h1>
+          <p className="tagline">{study.tagline}</p>
         </Reveal>
-        <Reveal as="h1" style={{ fontSize: "2rem", marginBottom: "1rem" }}>
-          {study.title}
-        </Reveal>
-        <Reveal as="p" className="muted" style={{ marginBottom: "2.5rem", maxWidth: "65ch", transitionDelay: "0.08s" }}>
-          {study.purpose}
+
+        <Reveal className="in-short">
+          <b>In short</b>
+          <p>{study.inShort}</p>
         </Reveal>
 
         <StatRow stats={study.stats} />
 
-        {study.videos && study.videos.length > 0 && (
-          <>
-            <Reveal as="p" className="eyebrow" style={{ marginBottom: "0.75rem" }}>
-              demo
-            </Reveal>
-            <VideoGallery slug={study.slug} videos={study.videos} />
-          </>
+        {study.mainVideo && (
+          <Reveal className="case-section">
+            <h2>Demo</h2>
+            <video controls preload="metadata" playsInline className="main-video">
+              <source src={study.mainVideo.src} type="video/mp4" />
+            </video>
+          </Reveal>
         )}
 
-        {study.gallery && study.gallery.length > 0 && (
-          <>
-            <Reveal as="p" className="eyebrow" style={{ marginBottom: "0.75rem" }}>
-              gallery
+        <CaseSections slug={study.slug} sections={study.sections} />
+
+        {study.pdfs &&
+          study.pdfs.map((f) => (
+            <Reveal key={f.src} className="case-section">
+              <PdfEmbed title={f.title} src={f.src} />
             </Reveal>
-            <Gallery slug={study.slug} images={study.gallery} />
-          </>
-        )}
+          ))}
 
         {study.learned && study.learned.length > 0 && (
-          <div style={{ marginBottom: "1rem" }}>
-            <Reveal as="p" className="eyebrow" style={{ marginBottom: "0.75rem" }}>
-              what was learned
-            </Reveal>
-            <Reveal as="ul" style={{ paddingLeft: "1.2rem", color: "var(--muted)", lineHeight: 1.7 }}>
-              {study.learned.map((l, i) => (
-                <li key={i} style={{ marginBottom: "0.5rem" }}>
-                  {l}
-                </li>
+          <Reveal className="case-section learned">
+            <h2>What I took away</h2>
+            <ul className="case-list">
+              {study.learned.map((l) => (
+                <li key={l}>{l}</li>
               ))}
-            </Reveal>
-          </div>
+            </ul>
+          </Reveal>
         )}
+
+        <div className="next-prev">
+          <Link href={`/projects/${prev.slug}`}>← {prev.title}</Link>
+          <Link href={`/projects/${next.slug}`}>{next.title} →</Link>
+        </div>
       </div>
     </section>
   );
