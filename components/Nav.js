@@ -2,27 +2,42 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const links = [
-  { href: "/", label: "index" },
-  { href: "/projects", label: "projects" },
+  { href: "/#experience", label: "experience" },
+  { href: "/#projects", label: "projects" },
+  { href: "/#skills", label: "skills" },
   { href: "/about", label: "about" },
-  { href: "/contact", label: "contact" },
+  { href: "/#contact", label: "contact" },
 ];
 
 export default function Nav() {
   const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <nav className="site-nav">
+    <nav className={`site-nav ${scrolled || open ? "scrolled" : ""}`}>
       <div className="wrap row">
-        <Link href="/" className="mark">
-          g<span>.</span>rahardjo
+        <Link href="/" className="mark" onClick={() => setOpen(false)}>
+          <span className="dot" />
+          g.rahardjo
         </Link>
-        <ul>
+        <button className="nav-toggle" aria-label="Toggle menu" onClick={() => setOpen((o) => !o)}>
+          {open ? "✕" : "☰"}
+        </button>
+        <ul className={open ? "open" : ""}>
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className={pathname === l.href ? "active" : ""}>
+              <Link href={l.href} className={pathname === l.href ? "active" : ""} onClick={() => setOpen(false)}>
                 {l.label}
               </Link>
             </li>

@@ -3,7 +3,7 @@ import BackLink from "../../../components/BackLink";
 
 export default function DedMlModel() {
   return (
-    <section>
+    <section className="detail">
       <div className="wrap" style={{ maxWidth: "820px" }}>
         <div style={{ marginBottom: "1.5rem" }}>
           <BackLink />

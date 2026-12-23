@@ -1,236 +1,174 @@
-import ImageCarousel from "../components/ImageCarousel";
-import ExperienceCard from "../components/ExperienceCard";
-import PdfEmbed from "../components/PdfEmbed";
+import HeroCanvas from "../components/HeroCanvas";
+import HeroPhoto from "../components/HeroPhoto";
+import TextRotator from "../components/TextRotator";
+import Counter from "../components/Counter";
+import Marquee from "../components/Marquee";
+import Spot from "../components/Spot";
+import Reveal from "../components/Reveal";
+import ProjectRow from "../components/ProjectRow";
+import TimelineItem from "../components/TimelineItem";
+import { technicalSkills, manufacturingSkills, clubs, experience, leadership } from "../lib/site";
+import { projectsIndex, heroStats, roles } from "../lib/projectsIndex";
 
-const technicalSkills = [
-  "Mechanical Design",
-  "SolidWorks",
-  "ANSYS",
-  "Python",
-  "MATLAB",
-  "Autodesk Fusion",
-  "MS Excel",
-  "MS Word",
-];
-
-const manufacturingSkills = [
-  "Lean Manufacturing",
-  "GD&T",
-  "DFM",
-  "Root Cause Analysis",
-  "Hand Layup",
-  "Sintering",
-  "3D Printing",
-  "Laser Cutting",
-];
-
-const clubs = [
-  "ASME",
-  "SME",
-  "Aggie Habitat for Humanity",
-  "Corps Basketball Team",
-  "FOCUS",
-  "PERMIAS (Treasurer)",
-];
-
-const experience = [
-  {
-    role: "Undergraduate Researcher",
-    org: "Texas A&M ACTOR Lab",
-    location: "College Station, TX",
-    date: "January 2025 – Present",
-    bullets: [
-      "Research CFRP epoxy and vinyl-ester composites in artificial seawater; communicate updates through faculty meetings",
-      "Reduce costs by $700+ by using hand-layup fabrication instead of procurement, also allowing custom fiber orientation",
-      "Produce 100+ high-quality samples by fabricating carbon fiber plates designed for CNC machining per ASTM standards",
-      "Refine sample drying and tensile testing methods, reducing the standard deviation of weight and stiffness data by 10%",
-      "Evaluate material degradation threshold and moisture uptake by weekly profilometry, guiding future improvements",
-    ],
-  },
-  {
-    role: "Research Intern",
-    org: "Oak Ridge National Laboratory",
-    location: "Oak Ridge, TN",
-    date: "May 2026 – July 2026",
-    bullets: [
-      "Designed and validated a Ti64 amplifying horn for ultrasonic fatigue tests, achieving 99.3% of the theoretical max gain",
-      "Performed FEA calculations (modal, harmonic, and stress) in ANSYS, attaining 95% similarity with experimental results",
-      "Documented a 7-page experimental procedure and data log to standardize workflow and support reproducibility",
-      "Characterized phase transformation in Ti-Nb-Ta-Zr-TiH2, Ti-Nb-Ta-Zr alloys up to 1200°C via neutron diffraction analysis",
-      "Identified that TiH2 accelerates atom diffusion by 15% and improves densification, optimizing sintering processes",
-    ],
-  },
-  {
-    role: "Research Intern",
-    org: "Argonne National Laboratory",
-    location: "Lemont, IL",
-    date: "July 2026",
-    bullets: [
-      "Analyzed grain strain and growth of Ti-Nb-Ta-Zr-TiH2, Ti-Nb-Ta-Zr alloys up to 1200°C via synchrotron diffraction analysis",
-      "Discovered that TiH2 expedites grain merging and alloys self-heal after cooling, informing heat-treatment parameters",
-    ],
-  },
-  {
-    role: "Manufacturing Engineering Intern",
-    org: "Astra Honda Motor",
-    location: "Jakarta, IDN",
-    date: "May 2025 – August 2025",
-    bullets: [
-      "Saved $16,000 annually by identifying the root cause of air waste across machines, recommending valve installations",
-      "Standardized sharpening procedure by proposing procurement of drill sharpening jig to enable predictive maintenance",
-      "Decreased machine noise levels by 10% by installing noise dampeners with maintenance team to ensure hearing safety",
-      "Redesigned jig pin in SolidWorks from round to diamond, leveraging operator input to optimize production efficiency",
-    ],
-  },
-];
-
-const projects = [
-  {
-    role: "Intelligent Real-Time Illumination System",
-    org: "Aggies Create Incubator",
-    location: "College Station, TX",
-    date: "January 2026 – Present",
-    href: "/projects/iris",
-    bullets: [
-      "Won 1st place out of 10 teams and $500 by pitching the idea of a smart lighting system for surgeons in front of investors",
-      "Apply GD&T and DFM principles to design robotic arm joints and linkages in SolidWorks, manufacture by 3D printing",
-    ],
-  },
-  {
-    role: "Additive Manufacturing Researcher",
-    org: "NSF-Future Manufacturing Data Challenge",
-    location: "College Station, TX",
-    date: "July 2026",
-    href: "/projects/ded-ml-model",
-    bullets: [
-      "Developed a probabilistic ML model that predicts the width of DED laser tracks in real-time with a 90% confidence level",
-    ],
-  },
-];
-
-const leadership = [
-  {
-    role: "Cadet",
-    org: "Corps of Cadets",
-    location: "College Station, TX",
-    date: "August 2024 – Present",
-    bullets: [
-      "Dedicate 35+ hours a week following a rigorous Corps program, being full-time cadet and student, enhancing discipline",
-      "Plan and lead outfit athletic training sessions for 70+ cadets twice a week, placing 2nd overall in corps intramurals",
-    ],
-  },
-];
+const featured = projectsIndex.slice(0, 6);
 
 export default function Home() {
   return (
     <>
-      <section>
-        <div className="wrap grid-2" style={{ alignItems: "center" }}>
-          <div>
-            <h1 style={{ fontSize: "2.6rem", marginBottom: "0.6rem" }}>Gregorio Rahardjo</h1>
-            <p className="eyebrow" style={{ marginBottom: "1.5rem" }}>
-              U.S. Citizen
-            </p>
-            <p className="muted" style={{ maxWidth: "40ch", marginBottom: "1.75rem" }}>
-              Mechanical Engineering student at Texas A&amp;M University.
-            </p>
-            <div style={{ display: "flex", gap: "0.75rem" }}>
-              <a href="/projects" className="btn primary">
-                view projects
-              </a>
-              <a href="/contact" className="btn">
-                get in touch
-              </a>
-            </div>
-          </div>
-          <ImageCarousel />
-        </div>
-      </section>
-
-      <hr className="hairline" />
-
-      <section className="tight">
+      {/* ---------- hero ---------- */}
+      <header className="hero">
+        <HeroCanvas />
         <div className="wrap">
-          <p className="eyebrow" style={{ marginBottom: "1.5rem" }}>
-            skills
-          </p>
-          <div className="grid-2" style={{ gap: "2rem" }}>
+          <div className="hero-grid">
             <div>
-              <p className="mono muted" style={{ fontSize: "12px", marginBottom: "0.6rem" }}>
-                technical
-              </p>
-              <p style={{ margin: 0, lineHeight: 1.8 }}>{technicalSkills.join(" · ")}</p>
+              <div className="status-pill">
+                <span className="dot" /> U.S. CITIZEN · TEXAS A&amp;M UNIVERSITY
+              </div>
+              <h1>
+                Gregorio
+                <br />
+                <span className="grad">Rahardjo</span>
+              </h1>
+              <TextRotator items={roles} />
+              <div className="hero-actions">
+                <a href="/#projects" className="btn primary">
+                  View projects →
+                </a>
+                <a href="/#contact" className="btn">
+                  Let&apos;s connect
+                </a>
+              </div>
             </div>
-            <div>
-              <p className="mono muted" style={{ fontSize: "12px", marginBottom: "0.6rem" }}>
-                manufacturing
-              </p>
-              <p style={{ margin: 0, lineHeight: 1.8 }}>{manufacturingSkills.join(" · ")}</p>
-            </div>
+            <HeroPhoto />
           </div>
         </div>
-      </section>
+        <div className="scroll-hint">
+          Scroll
+          <span />
+        </div>
+      </header>
 
-      <hr className="hairline" />
+      <Marquee items={[...technicalSkills, ...manufacturingSkills]} />
 
+      {/* ---------- stats ---------- */}
       <section className="tight">
         <div className="wrap">
-          <p className="eyebrow" style={{ marginBottom: "1rem" }}>
-            clubs &amp; involvement
-          </p>
-          <p style={{ margin: 0, lineHeight: 1.8 }}>{clubs.join(" · ")}</p>
+          <Reveal className="stat-strip">
+            {heroStats.map((s) => (
+              <div key={s.label}>
+                <div className="num grad">
+                  <Counter {...s} />
+                </div>
+                <div className="lbl">{s.label}</div>
+              </div>
+            ))}
+          </Reveal>
         </div>
       </section>
 
-      <hr className="hairline" />
-
-      <section>
+      {/* ---------- experience ---------- */}
+      <section id="experience">
         <div className="wrap">
-          <p className="eyebrow" style={{ marginBottom: "0.5rem" }}>
-            work history
-          </p>
-          <h2 style={{ fontSize: "1.6rem", marginBottom: "2rem" }}>Experience</h2>
-          <div className="grid-2">
+          <Reveal>
+            <p className="eyebrow">01 / experience</p>
+            <h2 className="section-title">Where I&apos;ve worked</h2>
+          </Reveal>
+          <div className="timeline">
             {experience.map((e) => (
-              <ExperienceCard key={e.role + e.org} {...e} />
+              <TimelineItem key={e.role + e.org} {...e} />
             ))}
           </div>
         </div>
       </section>
 
-      <section>
+      {/* ---------- projects ---------- */}
+      <section id="projects">
         <div className="wrap">
-          <p className="eyebrow" style={{ marginBottom: "0.5rem" }}>
-            selected work
-          </p>
-          <h2 style={{ fontSize: "1.6rem", marginBottom: "2rem" }}>Projects</h2>
-          <div className="grid-2">
-            {projects.map((p) => (
-              <ExperienceCard key={p.role} {...p} />
+          <Reveal>
+            <p className="eyebrow">02 / projects</p>
+            <h2 className="section-title">Selected work</h2>
+          </Reveal>
+          <div className="proj-list">
+            {featured.map((p) => (
+              <ProjectRow key={p.num} p={p} />
             ))}
           </div>
+          <Reveal style={{ marginTop: "2.5rem", textAlign: "center" }}>
+            <a href="/projects" className="btn">
+              View all {projectsIndex.length} projects →
+            </a>
+          </Reveal>
         </div>
       </section>
 
-      <section>
+      {/* ---------- skills ---------- */}
+      <section id="skills">
         <div className="wrap">
-          <p className="eyebrow" style={{ marginBottom: "0.5rem" }}>
-            outside the lab
-          </p>
-          <h2 style={{ fontSize: "1.6rem", marginBottom: "2rem" }}>Leadership &amp; Involvement</h2>
-          <div className="grid-2">
-            {leadership.map((l) => (
-              <ExperienceCard key={l.role} {...l} />
+          <Reveal>
+            <p className="eyebrow">03 / skills</p>
+            <h2 className="section-title">Tools &amp; methods</h2>
+          </Reveal>
+          <Reveal stagger className="skills-grid">
+            {[
+              { title: "Technical", items: technicalSkills },
+              { title: "Manufacturing", items: manufacturingSkills },
+              { title: "Involvement", items: clubs },
+            ].map((g) => (
+              <Spot key={g.title}>
+                <div className="card-body">
+                  <h3>{g.title}</h3>
+                  <div className="chips">
+                    {g.items.map((s) => (
+                      <span className="chip" key={s}>
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </Spot>
             ))}
-          </div>
+          </Reveal>
         </div>
       </section>
 
-      <hr className="hairline" />
-
+      {/* ---------- leadership ---------- */}
       <section className="tight">
         <div className="wrap">
-          <PdfEmbed title="Unofficial transcript" src="/Unofficial%20Transcript.pdf" />
+          <Reveal>
+            <p className="eyebrow">04 / leadership</p>
+            <h2 className="section-title">Leadership &amp; involvement</h2>
+          </Reveal>
+          <div className="timeline">
+            {leadership.map((l) => (
+              <TimelineItem key={l.role} {...l} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- contact ---------- */}
+      <section id="contact">
+        <div className="wrap">
+          <Reveal className="cta">
+            <p className="eyebrow" style={{ justifyContent: "center" }}>
+              05 / contact
+            </p>
+            <h2>
+              Let&apos;s <span className="grad">connect.</span>
+            </h2>
+            <p>
+              Open to internships and research opportunities in manufacturing, materials, and design. Email is the
+              fastest way to reach me.
+            </p>
+            <div className="actions">
+              <a href="mailto:rahardjo_1207@tamu.edu" className="btn primary">
+                rahardjo_1207@tamu.edu
+              </a>
+              <a href="https://www.linkedin.com/in/gregorio-rahardjo" className="btn" target="_blank" rel="noreferrer">
+                LinkedIn ↗
+              </a>
+            </div>
+          </Reveal>
         </div>
       </section>
     </>
