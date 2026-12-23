@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 
-const IMAGES = ["/hero-1.jpg", "/hero-2.jpg", "/hero-3.jpg", "/hero-4.jpg"];
+const IMAGES = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `/hero-${n}.jpg`);
 
-// HUD-style photo frame that cycles through the 4 photos every 3 seconds.
+// HUD-style photo frame that cycles through the photos every 3 seconds.
 export default function HeroPhoto() {
   const [index, setIndex] = useState(0);
 
@@ -16,17 +16,20 @@ export default function HeroPhoto() {
   return (
     <div className="hud">
       {IMAGES.map((src, i) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        <div
           key={src}
-          src={src}
-          alt="Gregorio Rahardjo"
+          className="slideimg"
           style={{
             opacity: i === index ? 1 : 0,
-            transform: i === index ? "scale(1)" : "scale(1.06)",
-            transition: "opacity 0.9s var(--ease), transform 1.6s var(--ease)",
+            transform: i === index ? "scale(1)" : "scale(1.04)",
           }}
-        />
+        >
+          {/* blurred fill so any photo shape fits without cropping the subject */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="bg" src={src} alt="" aria-hidden="true" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="fg" src={src} alt="Gregorio Rahardjo" />
+        </div>
       ))}
       <div className="scan" />
       <span className="corner tl" />
@@ -35,7 +38,7 @@ export default function HeroPhoto() {
       <span className="corner br" />
       <div className="readout">
         <span>
-          <b>●</b> img_0{index + 1}/0{IMAGES.length}
+          <b>●</b> img_{String(index + 1).padStart(2, "0")}/{String(IMAGES.length).padStart(2, "0")}
         </span>
         <span>College Station, TX</span>
       </div>
