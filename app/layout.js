@@ -4,9 +4,7 @@ import Nav from "../components/Nav";
 import ScrollProgress from "../components/ScrollProgress";
 import CursorGlow from "../components/CursorGlow";
 
-const display = localFont({ src: "./fonts/comfortaa.woff2", weight: "300 700", variable: "--font-display", display: "swap" });
-
-const body = localFont({ src: "./fonts/nunito.woff2", weight: "200 1000", variable: "--font-body", display: "swap" });
+const font = localFont({ src: "./fonts/bricolage.woff2", weight: "200 800", variable: "--font-body", display: "swap" });
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -34,7 +32,7 @@ export const viewport = { themeColor: "#f4f7fd" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning className={`${display.variable} ${body.variable}`}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${font.variable}`}>
       <head>
         {/* use the visitor's saved choice before anything is drawn */}
         <script
