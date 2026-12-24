@@ -5,6 +5,7 @@ import Counter from "../components/Counter";
 import SkillMap from "../components/SkillMap";
 import EmailButtons from "../components/EmailButtons";
 import Spot from "../components/Spot";
+import Recommendation from "../components/Recommendation";
 import Reveal from "../components/Reveal";
 import HomeSnap from "../components/HomeSnap";
 import SlideDots from "../components/SlideDots";
@@ -12,7 +13,7 @@ import ProjectSlide from "../components/ProjectSlide";
 import ProjectIndex from "../components/ProjectIndex";
 import HornTuner from "../components/HornTuner";
 import TimelineItem from "../components/TimelineItem";
-import { education, experience, leadership, publications, recommendation } from "../lib/site";
+import { education, experience, leadership, publications, recommendation, leadershipQuote } from "../lib/site";
 import { projectsIndex, heroStats, roles } from "../lib/projectsIndex";
 
 const mainProjects = projectsIndex.slice(0, 10);
@@ -133,6 +134,7 @@ export default function Home() {
             <TimelineItem {...experience[2]} />
             <TimelineItem {...leadership} />
           </Reveal>
+          <Recommendation data={leadershipQuote} tone="#ffdb3d" />
         </div>
       </section>
 
@@ -196,16 +198,7 @@ export default function Home() {
               </Spot>
             ))}
           </Reveal>
-          {recommendation && (
-            <figure className="rec">
-              <blockquote>“{recommendation.quote}”</blockquote>
-              <figcaption>
-                <b>{recommendation.name}</b>
-                <span>{recommendation.role}</span>
-                <span>{recommendation.context}</span>
-              </figcaption>
-            </figure>
-          )}
+          <Recommendation data={recommendation} />
         </div>
       </section>
 
