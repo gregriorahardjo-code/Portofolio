@@ -1676,3 +1676,5 @@ html[data-theme="dark"] { color-scheme: dark; }
 .rec blockquote { margin: 0; font-family: var(--font-display), sans-serif; font-size: 1.3rem; line-height: 1.45; }
 .rec figcaption { display: grid; gap: 0.2rem; font-size: 0.95rem; }
 @media (max-width: 860px) { .rec { grid-template-columns: 1fr; gap: 1.2rem; padding: 1.5rem; } .rec blockquote { font-size: 1.15rem; } }
+.gallery-grid.videos video { width: 100%; aspect-ratio: 16 / 10; height: auto; max-height: none; object-fit: contain; background: #07080c; }
+.gallery-grid.videos figure:last-child:nth-child(odd):not(:first-child) video { aspect-ratio: 2 / 1; }
