@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function ResearchInternship2026() {
   return (
-    <section className="detail">
+    <section className="detail toned" style={{ "--tone": "#3fd6ee" }}>
       <div className="wrap" style={{ maxWidth: "980px" }}>
         <div style={{ marginBottom: "1.5rem" }}>
           <BackLink />

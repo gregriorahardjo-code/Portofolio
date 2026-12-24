@@ -34,6 +34,7 @@ export default function HeroCanvas() {
       ctx.clearRect(0, 0, w, h);
       lean += (target - lean) * 0.05;
       const small = w < 860;
+      const bright = document.documentElement.dataset.theme !== "dark";
       const len = small ? w * 1.25 : w * 0.76;
       drawHorn(ctx, {
         cx: small ? w * 0.42 : w * 0.185,
@@ -47,7 +48,8 @@ export default function HeroCanvas() {
         amp: small ? 14 : 26,
         spin: t / 5200 + lean,
         tilt: -0.2,
-        alpha: small ? 0.26 : 0.46,
+        alpha: bright ? (small ? 0.5 : 0.95) : small ? 0.26 : 0.46,
+        shade: bright ? 0.9 : 1,
       });
     };
     const loop = (t) => {

@@ -52,7 +52,7 @@ const sections = [
 
 export default function DedMlModel() {
   return (
-    <section className="detail">
+    <section className="detail toned" style={{ "--tone": "#86a2ff" }}>
       <div className="wrap" style={{ maxWidth: "980px" }}>
         <div style={{ marginBottom: "1.5rem" }}>
           <BackLink />

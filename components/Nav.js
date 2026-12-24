@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ThemeToggle from "./ThemeToggle";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -31,6 +32,7 @@ export default function Nav() {
           <span className="dot" />
           Gregorio Rahardjo <span className="logo-role">| Mechanical Engineer</span>
         </Link>
+        <ThemeToggle />
         <button className="nav-toggle" aria-label="Toggle menu" onClick={() => setOpen((o) => !o)}>
           {open ? "✕" : "☰"}
         </button>

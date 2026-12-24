@@ -1582,3 +1582,93 @@ html.stack .slide:not(.moving) { filter: none; transform: none; }
 html.stack .slide.covered { opacity: 0; }
 /* content travels up with its card instead of appearing after it lands */
 html.stack .slide .reveal { opacity: 1; transition: none; }
+
+/* =====================================================================
+   Bright theme (default). Light cool base; every project card takes its own
+   step of the simulation colour scale. The dark theme is everything above.
+   ===================================================================== */
+.theme-toggle { display: inline-flex; align-items: center; gap: 0.5rem; order: 3; margin-left: 1.4rem; font: inherit; font-size: 0.86rem; color: var(--ink); background: none; border: 1px solid var(--line-strong); border-radius: 999px; min-height: 36px; padding: 0 0.9rem 0 0.6rem; cursor: pointer; }
+.theme-toggle i { width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(90deg, var(--ink) 50%, transparent 50%); border: 1.5px solid var(--ink); }
+.theme-toggle:hover { border-color: var(--ink); }
+.site-nav .row > ul { margin-left: auto; }
+@media (max-width: 860px) { .theme-toggle { margin-left: auto; margin-right: 0.7rem; order: 0; } .site-nav .row > ul { margin-left: 0; } }
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f7fd;
+  --bg-2: #ffffff;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --ink: #0b1230;
+  --muted: #47506b;
+  --faint: #5d6680;
+  --accent: #1c3dff;
+  --accent-2: #1c3dff;
+  --accent-soft: rgba(28, 61, 255, 0.12);
+  --line: rgba(11, 18, 48, 0.13);
+  --line-strong: rgba(11, 18, 48, 0.3);
+}
+html[data-theme="dark"] { color-scheme: dark; }
+[data-theme="light"] body::before { background-image: none; }
+[data-theme="light"] body::after, [data-theme="light"] .cursor-glow { display: none; }
+[data-theme="light"] ::selection { background: #ffdb3d; color: #0b1230; }
+[data-theme="light"] .site-nav.scrolled { background: rgba(255, 255, 255, 0.72); }
+[data-theme="light"] .btn.primary { background: var(--accent); color: #fff; }
+[data-theme="light"] .btn.primary:hover { background: #0b1230; box-shadow: none; }
+[data-theme="light"] .btn:hover { box-shadow: none; }
+[data-theme="light"] .hero { background: #fff; }
+[data-theme="light"] .hero::after { display: none; }
+[data-theme="light"] .hud { box-shadow: 0 30px 70px rgba(11, 18, 48, 0.24); }
+[data-theme="light"] .hud::after, [data-theme="light"] .hud .scan { display: none; }
+[data-theme="light"] .hud .corner { border-color: #fff; }
+[data-theme="light"] .spot::before { display: none; }
+[data-theme="light"].stack .slide { box-shadow: 0 -18px 50px rgba(11, 18, 48, 0.16); }
+[data-theme="light"].stack .slide:nth-of-type(even) { background-image: none; }
+
+/* project cards: full colour, dark ink */
+[data-theme="light"] .slide.project-slide {
+  --bg: var(--tone); --muted: #0b1230; --accent: #0b1230; --line: rgba(11, 18, 48, 0.32); --surface: transparent;
+  background-color: var(--tone);
+}
+[data-theme="light"] .project-slide .ghost-num { -webkit-text-stroke: 0; color: rgba(255, 255, 255, 0.34); }
+[data-theme="light"] .project-slide .btn.primary { background: #0b1230; color: #fff; }
+[data-theme="light"] .project-slide .btn.primary:hover { background: #fff; color: #0b1230; }
+[data-theme="light"] .ps-cover, [data-theme="light"] .ps-cover:hover { border-color: transparent; box-shadow: 0 30px 60px rgba(11, 18, 48, 0.3); }
+[data-theme="light"] .slide-dots button { border-color: rgba(11, 18, 48, 0.55); }
+[data-theme="light"] .slide-dots button.on { background: #0b1230; border-color: #0b1230; box-shadow: none; }
+
+/* index, tiles and case studies pick up the same colours */
+.pi-body li .n { transition: color 0.2s, background 0.2s; }
+[data-theme="light"] .pi-body li.on { background: var(--tone); border-radius: 10px; }
+[data-theme="light"] .pi-body li.on a, [data-theme="light"] .pi-body li.on .r, [data-theme="light"] .pi-body li.on .n { color: #0b1230; }
+[data-theme="light"] .pi-filter button[aria-pressed="true"] { color: #fff; }
+[data-theme="light"] .tile .cover { background: var(--tone); }
+[data-theme="light"] .tile .cover b { background: var(--tone); color: #0b1230; }
+[data-theme="light"] .detail.toned .in-short { background: var(--tone); border-color: transparent; }
+[data-theme="light"] .detail.toned .in-short b, [data-theme="light"] .detail.toned .in-short p { color: #0b1230; }
+[data-theme="light"] .detail h1 { background: none; color: var(--ink); }
+[data-theme="light"] .toned .case-section h2::after { background: var(--tone); height: 5px; }
+[data-theme="light"] .tip { background: #fff7d1; border-color: #f0d254; color: #0b1230; }
+[data-theme="light"] .badge { border-color: rgba(28, 61, 255, 0.4); }
+[data-theme="light"] .proof a { border-color: rgba(28, 61, 255, 0.35); }
+[data-theme="light"] .proof a:hover { color: #fff; }
+[data-theme="light"] .cta { background: #ffdb3d; border-color: transparent; }
+[data-theme="light"] .cta { --muted: #0b1230; --accent: #0b1230; }
+[data-theme="light"] .cta .btn.primary { background: #0b1230; }
+[data-theme="light"] .cta .btn.primary:hover { background: #fff; color: #0b1230; }
+
+/* the horn viewport stays dark in both themes, like simulation software */
+.tuner-view { --muted: #c3cad6; }
+[data-theme="light"] .tuner-panel .tuner-msg { color: #8a4b00; }
+[data-theme="light"] .tuner-panel .tuner-msg.ok { color: #00734a; }
+.lightbox { --ink: #e9edf3; --line-strong: rgba(255, 255, 255, 0.3); --surface: #12151d; --accent: #38e1ff; }
+
+/* dark theme: a thin edge of the same colour on each project cover */
+[data-theme="dark"] .project-slide { --accent: var(--tone); }
+[data-theme="dark"] .project-slide .btn.primary { background: var(--tone); }
+/* the next card's shadow only shows while cards are moving */
+[data-theme="light"].stack .slide { box-shadow: none; }
+[data-theme="light"].stack .slide.moving + .slide { box-shadow: 0 -18px 50px rgba(11, 18, 48, 0.22); }
+.tile .cover { position: relative; overflow: hidden; isolation: isolate; }
+[data-theme="light"] .tile .body { background: #fff; }
+@media (max-width: 860px) { [data-theme="light"] .pi-body li.on { background: none; border-radius: 0; } [data-theme="light"] .pi-body li.on .r { color: var(--muted); } [data-theme="light"] .pi-body li.on .n { color: var(--faint); } }

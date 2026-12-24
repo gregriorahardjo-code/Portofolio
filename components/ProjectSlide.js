@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Reveal from "./Reveal";
+import { tones } from "../lib/tones";
 import Title from "./Title";
 import LoopClip from "./LoopClip";
 
 export default function ProjectSlide({ p }) {
   return (
-    <section className="slide project-slide" id={`project-${p.num}`}>
+    <section className="slide project-slide" id={`project-${p.num}`} style={{ "--tone": tones[p.num] }}>
       <span className="ghost-num" aria-hidden="true">
         {p.num}
       </span>

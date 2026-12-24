@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Spot from "./Spot";
+import { tones } from "../lib/tones";
 
 export default function ProjectTile({ p }) {
   return (
-    <Spot as={Link} href={p.href} className="tile">
+    <Spot as={Link} href={p.href} className="tile" style={{ "--tone": tones[p.num] }}>
       <div className={`cover ${p.cover ? "" : "blank"}`}>
         {p.cover ? (
           <>

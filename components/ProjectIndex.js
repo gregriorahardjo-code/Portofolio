@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { tones } from "../lib/tones";
 
 const KINDS = ["All", "Design", "Simulation", "Testing", "Manufacturing", "Code"];
 
@@ -27,7 +28,7 @@ export default function ProjectIndex({ projects }) {
       <div className="pi-body">
         <ul>
           {projects.map((p, i) => (
-            <li key={p.num} className={`${fits(p) ? "" : "dim"}${at === i ? " on" : ""}`}>
+            <li key={p.num} style={{ "--tone": tones[p.num] }} className={`${fits(p) ? "" : "dim"}${at === i ? " on" : ""}`}>
               <Link href={p.href} onMouseEnter={() => setAt(i)} onFocus={() => setAt(i)}>
                 <span className="n">{p.num}</span>
                 <span className="t">{p.title}</span>
