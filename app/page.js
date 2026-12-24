@@ -12,7 +12,7 @@ import ProjectSlide from "../components/ProjectSlide";
 import ProjectIndex from "../components/ProjectIndex";
 import HornTuner from "../components/HornTuner";
 import TimelineItem from "../components/TimelineItem";
-import { education, experience, leadership, publications } from "../lib/site";
+import { education, experience, leadership, publications, recommendation } from "../lib/site";
 import { projectsIndex, heroStats, roles } from "../lib/projectsIndex";
 
 const mainProjects = projectsIndex.slice(0, 10);
@@ -196,6 +196,16 @@ export default function Home() {
               </Spot>
             ))}
           </Reveal>
+          {recommendation && (
+            <figure className="rec">
+              <blockquote>“{recommendation.quote}”</blockquote>
+              <figcaption>
+                <b>{recommendation.name}</b>
+                <span>{recommendation.role}</span>
+                <span>{recommendation.context}</span>
+              </figcaption>
+            </figure>
+          )}
         </div>
       </section>
 

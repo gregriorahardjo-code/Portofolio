@@ -1672,3 +1672,7 @@ html[data-theme="dark"] { color-scheme: dark; }
 .tile .cover { position: relative; overflow: hidden; isolation: isolate; }
 [data-theme="light"] .tile .body { background: #fff; }
 @media (max-width: 860px) { [data-theme="light"] .pi-body li.on { background: none; border-radius: 0; } [data-theme="light"] .pi-body li.on .r { color: var(--muted); } [data-theme="light"] .pi-body li.on .n { color: var(--faint); } }
+.rec { margin: 2rem 0 0; padding: 1.8rem 2rem; border-radius: var(--radius); background: #37deb9; color: #0b1230; display: grid; grid-template-columns: 1.7fr 1fr; gap: 2rem; align-items: center; }
+.rec blockquote { margin: 0; font-family: var(--font-display), sans-serif; font-size: 1.3rem; line-height: 1.45; }
+.rec figcaption { display: grid; gap: 0.2rem; font-size: 0.95rem; }
+@media (max-width: 860px) { .rec { grid-template-columns: 1fr; gap: 1.2rem; padding: 1.5rem; } .rec blockquote { font-size: 1.15rem; } }
