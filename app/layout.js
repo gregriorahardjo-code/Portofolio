@@ -1,6 +1,7 @@
 import localFont from "next/font/local";
 import "./globals.css";
 import "./editorial.css";
+import Footer from "../components/Footer";
 import Nav from "../components/Nav";
 import ScrollProgress from "../components/ScrollProgress";
 
@@ -49,12 +50,7 @@ export default function RootLayout({ children }) {
         <noscript>
           <style>{`.reveal,.reveal-stagger>*{opacity:1!important;transform:none!important}`}</style>
         </noscript>
-        <footer>
-          <div className="wrap">
-            <span>© {new Date().getFullYear()} Gregorio Rahardjo</span>
-            <span>Built with Next.js · Deployed on Vercel</span>
-          </div>
-        </footer>
+        <Footer />
       </body>
     </html>
   );

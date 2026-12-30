@@ -2,12 +2,10 @@ import HeroCanvas from "../components/HeroCanvas";
 import LocalTime from "../components/LocalTime";
 import HeroPhoto from "../components/HeroPhoto";
 import TextRotator from "../components/TextRotator";
-import Counter from "../components/Counter";
+import About from "../components/About";
+import Contact from "../components/Contact";
 import SkillMap from "../components/SkillMap";
-import EmailButtons from "../components/EmailButtons";
-import Spot from "../components/Spot";
 import Recommendation from "../components/Recommendation";
-import Reveal from "../components/Reveal";
 import HomeSnap from "../components/HomeSnap";
 import SlideDots from "../components/SlideDots";
 import ProjectDrawer from "../components/ProjectDrawer";
@@ -15,10 +13,11 @@ import ProjectFeature from "../components/ProjectFeature";
 import ProjectSpread from "../components/ProjectSpread";
 import ProjectIndex from "../components/ProjectIndex";
 import HornTuner from "../components/HornTuner";
+import Title from "../components/Title";
 import TimelineItem from "../components/TimelineItem";
-import { education, experience, leadership, publications, recommendation, leadershipQuote } from "../lib/site";
+import { experience, leadership, publications, recommendation, leadershipQuote } from "../lib/site";
 import { preview, previews } from "../lib/previews";
-import { projectsIndex, heroStats, roles } from "../lib/projectsIndex";
+import { projectsIndex, roles } from "../lib/projectsIndex";
 
 const slides = [
   { id: "top", label: "Home" },
@@ -35,7 +34,7 @@ const slides = [
   { id: "project-09", label: "I-beam and billboard" },
   { id: "skills", label: "Skills" },
   { id: "publications", label: "Publications" },
-  { id: "contact", label: "Contact" },
+  { id: "contact", label: "Contact", field: true },
 ];
 
 export default function Home() {
@@ -84,70 +83,23 @@ export default function Home() {
         </div>
       </header>
 
-      {/* ---------- 2. about ---------- */}
-      <section className="slide" id="about">
-        <div className="wrap">
-          <Reveal className="about-grid">
-            <div>
-              <p className="eyebrow">About</p>
-              <h2 className="section-title">
-                Building, testing, and <span className="grad">understanding</span> things.
-              </h2>
-              <p className="lead">
-                Howdy! I&apos;m a Mechanical Engineering student at Texas A&amp;M University, interested in
-                manufacturing optimization and material analysis. Through curiosity, hard work, and teamwork, I
-                believe anything is possible. I&apos;m eager to learn and contribute in these areas.
-              </p>
-              <Spot className="edu">
-                <div className="card-body">
-                  <p className="date">{education.date}</p>
-                  <h3>{education.degree}</h3>
-                  <p className="org">{education.school}</p>
-                  <p className="gpa">
-                    GPA <b>{education.gpa}</b>
-                  </p>
-                </div>
-              </Spot>
-            </div>
-            <div className="stat-grid">
-              {heroStats.map((s) => (
-                <div key={s.label} className="stat-card">
-                  <p className="val grad">
-                    <Counter {...s} />
-                  </p>
-                  <p className="lab">{s.label}</p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+      <About />
+
+      {/* ---------- experience ---------- */}
+      <section className="slide ed work-log" id="experience">
+        <div className="wrap ed-page">
+          <h2>Where I&apos;ve worked</h2>
+          <TimelineItem {...experience[0]} />
+          <TimelineItem {...experience[1]} />
         </div>
       </section>
 
-      {/* ---------- 3-4. experience ---------- */}
-      <section className="slide" id="experience">
-        <div className="wrap">
-          <Reveal>
-            <p className="eyebrow">Experience</p>
-            <h2 className="section-title">Where I&apos;ve worked</h2>
-          </Reveal>
-          <Reveal className="exp-grid">
-            <TimelineItem {...experience[0]} />
-            <TimelineItem {...experience[1]} />
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="slide" id="experience-2">
-        <div className="wrap">
-          <Reveal>
-            <p className="eyebrow">Experience &amp; leadership</p>
-            <h2 className="section-title">Industry and Corps</h2>
-          </Reveal>
-          <Reveal className="exp-grid">
-            <TimelineItem {...experience[2]} />
-            <TimelineItem {...leadership} />
-          </Reveal>
-          <Recommendation data={leadershipQuote} tone="#ffdb3d" />
+      <section className="slide ed work-log" id="experience-2">
+        <div className="wrap ed-page">
+          <h2>Factory and Corps</h2>
+          <TimelineItem {...experience[2]} />
+          <TimelineItem {...leadership} />
+          <Recommendation data={leadershipQuote} />
         </div>
       </section>
 
@@ -180,56 +132,35 @@ export default function Home() {
       <ProjectDrawer projects={previews} />
 
       {/* ---------- skills ---------- */}
-      <section className="slide" id="skills">
-        <div className="wrap">
-          <Reveal>
-            <p className="eyebrow">Skills</p>
-            <h2 className="section-title">Skills, and where I used them</h2>
-          </Reveal>
+      <section className="slide ed skills" id="skills">
+        <div className="wrap ed-page">
+          <h2>Tools, and where I used them</h2>
           <SkillMap />
         </div>
       </section>
 
       {/* ---------- publications ---------- */}
-      <section className="slide" id="publications">
-        <div className="wrap" style={{ maxWidth: "980px" }}>
-          <Reveal>
-            <p className="eyebrow">Publications</p>
-            <h2 className="section-title">Research in progress</h2>
-          </Reveal>
-          <Reveal className="pub-list">
+      <section className="slide ed papers" id="publications">
+        <div className="wrap ed-page">
+          <h2>Publications</h2>
+          <ol>
             {publications.map((p) => (
-              <Spot key={p.title}>
-                <div className="card-body">
-                  <span className="badge">Manuscript in progress</span>
-                  <h3>{p.title}</h3>
-                  <p className="org">{p.authors}</p>
+              <li key={p.title}>
+                <p className="meta">Manuscript in progress</p>
+                <div>
+                  <h3>
+                    <Title>{p.title}</Title>
+                  </h3>
+                  <p>{p.authors}</p>
                 </div>
-              </Spot>
+              </li>
             ))}
-          </Reveal>
+          </ol>
           <Recommendation data={recommendation} />
         </div>
       </section>
 
-      {/* ---------- contact ---------- */}
-      <section className="slide" id="contact">
-        <div className="wrap">
-          <Reveal className="cta">
-            <p className="eyebrow" style={{ justifyContent: "center" }}>
-              Contact
-            </p>
-            <h2>
-              Let&apos;s <span className="grad">connect.</span>
-            </h2>
-            <p>
-              Open to internships and research opportunities in manufacturing, materials, and design. Email is the
-              fastest way to reach me.
-            </p>
-            <EmailButtons />
-          </Reveal>
-        </div>
-      </section>
+      <Contact />
     </>
   );
 }

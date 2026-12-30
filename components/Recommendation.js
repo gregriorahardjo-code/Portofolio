@@ -1,12 +1,15 @@
-export default function Recommendation({ data, tone }) {
+export default function Recommendation({ data }) {
   if (!data) return null;
   return (
-    <figure className="rec" style={tone ? { background: tone } : undefined}>
+    <figure className="quote">
       <blockquote>“{data.quote}”</blockquote>
       <figcaption>
         <b>{data.name}</b>
-        <span>{data.role}</span>
-        <span>{data.context}</span>
+        <span className="meta">
+          {data.role}
+          <br />
+          {data.context}
+        </span>
       </figcaption>
     </figure>
   );

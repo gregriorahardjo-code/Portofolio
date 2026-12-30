@@ -1,26 +1,22 @@
-import Spot from "./Spot";
-
-// One experience / leadership card.
+// One job or leadership role: date, role, what was done.
 export default function TimelineItem({ role, org, location, date, bullets, href }) {
   return (
-    <Spot className="exp-card">
-      <div className="card-body">
-        <p className="date">
-          {date} · {location}
-        </p>
+    <article className="job">
+      <p className="meta">
+        {date}
+        <br />
+        {location}
+      </p>
+      <div>
         <h3>{role}</h3>
-        <p className="org">{org}</p>
-        <ul>
-          {bullets.map((b, i) => (
-            <li key={i}>{b}</li>
-          ))}
-        </ul>
-        {href && (
-          <a href={href} className="more">
-            See the project →
-          </a>
-        )}
+        <p>{org}</p>
+        {href && <a href={href}>See the project</a>}
       </div>
-    </Spot>
+      <ul>
+        {bullets.map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </ul>
+    </article>
   );
 }
