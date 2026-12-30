@@ -3,9 +3,9 @@ import ProjectLink from "./ProjectLink";
 import Shot from "./Shot";
 import Title from "./Title";
 
-function Entry({ p, size }) {
+function Entry({ p, size, anchor }) {
   return (
-    <article className={size} id={size === "minor" ? `project-${p.num}` : undefined}>
+    <article className={size} id={anchor ? `project-${p.num}` : undefined}>
       <ProjectLink p={p}>
         <span className="ws-shot">
           <Shot p={p} />
@@ -26,13 +26,15 @@ function Entry({ p, size }) {
   );
 }
 
-// Two related projects on one screen, never the same size.
-export default function ProjectSpread({ major, minor, flip }) {
+// Two related projects on one screen, always in numerical order, never the same size.
+// big: which of the two gets the large picture.
+export default function ProjectSpread({ first, second, big = "first" }) {
+  const flip = big === "second";
   return (
-    <section className={`slide ed work-spread${flip ? " flip" : ""}`} id={`project-${major.num}`}>
+    <section className={`slide ed work-spread${flip ? " flip" : ""}`} id={`project-${first.num}`}>
       <div className="wrap ed-page">
-        <Entry p={major} size="major" />
-        <Entry p={minor} size="minor" />
+        <Entry p={first} size={flip ? "minor" : "major"} />
+        <Entry p={second} size={flip ? "major" : "minor"} anchor />
       </div>
     </section>
   );

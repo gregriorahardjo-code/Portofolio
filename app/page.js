@@ -28,9 +28,9 @@ const slides = [
   { id: "project-01", label: "Ultrasonic horn" },
   { id: "tune", label: "Tune the horn" },
   { id: "project-02", label: "Seawater and voids" },
-  { id: "project-05", label: "Hinge and satellite panel" },
+  { id: "project-04", label: "Satellite panel and hinge" },
   { id: "project-06", label: "IRIS surgical light", field: true },
-  { id: "project-08", label: "Engine plant and alloys" },
+  { id: "project-07", label: "Alloys and engine plant" },
   { id: "project-09", label: "I-beam and billboard" },
   { id: "skills", label: "Skills" },
   { id: "publications", label: "Publications" },
@@ -124,11 +124,11 @@ export default function Home() {
         </div>
       </section>
 
-      <ProjectSpread major={preview("02")} minor={preview("03")} />
-      <ProjectSpread major={preview("05")} minor={preview("04")} flip />
+      <ProjectSpread first={preview("02")} second={preview("03")} />
+      <ProjectSpread first={preview("04")} second={preview("05")} big="second" />
       <ProjectFeature p={preview("06")} field />
-      <ProjectSpread major={preview("08")} minor={preview("07")} />
-      <ProjectSpread major={preview("09")} minor={preview("10")} flip />
+      <ProjectSpread first={preview("07")} second={preview("08")} big="second" />
+      <ProjectSpread first={preview("09")} second={preview("10")} />
       <ProjectDrawer projects={previews} />
 
       {/* ---------- skills ---------- */}

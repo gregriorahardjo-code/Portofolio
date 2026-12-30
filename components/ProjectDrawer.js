@@ -180,6 +180,17 @@ export default function ProjectDrawer({ projects }) {
             <div key={`${p.num}-${tab}`} id="drawer-body" role="tabpanel" aria-labelledby={`tab-${tab}`} className={`drawer-body ${tab}`}>
               {tab === "plain" ? <Plain p={p} /> : <Spec p={p} />}
             </div>
+            {p.resources && (
+              <ul className="drawer-files">
+                {p.resources.map((r) => (
+                  <li key={r.href}>
+                    <a href={r.href} target="_blank" rel="noreferrer">
+                      {r.label} <span className="meta">PDF</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
             <Link href={p.href} className="btn primary">
               Read the full story
             </Link>

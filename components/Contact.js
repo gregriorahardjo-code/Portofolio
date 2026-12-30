@@ -25,12 +25,6 @@ export default function Contact({ as: H = "h2", page }) {
             </a>
           </li>
           <li>
-            <a href={links.github} target="_blank" rel="noreferrer">
-              <span>GitHub</span>
-              <span className="meta">gregriorahardjo-code</span>
-            </a>
-          </li>
-          <li>
             <a href={`mailto:${links.email}?subject=${encodeURIComponent("Resume request")}`}>
               <span>Resume</span>
               <span className="meta">Ask by email</span>
