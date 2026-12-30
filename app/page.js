@@ -17,10 +17,8 @@ import ProjectIndex from "../components/ProjectIndex";
 import HornTuner from "../components/HornTuner";
 import TimelineItem from "../components/TimelineItem";
 import { education, experience, leadership, publications, recommendation, leadershipQuote } from "../lib/site";
-import { previews } from "../lib/previews";
+import { preview, previews } from "../lib/previews";
 import { projectsIndex, heroStats, roles } from "../lib/projectsIndex";
-
-const project = (num) => projectsIndex.find((p) => p.num === num);
 
 const slides = [
   { id: "top", label: "Home" },
@@ -161,7 +159,7 @@ export default function Home() {
         </div>
       </section>
 
-      <ProjectFeature p={project("01")} />
+      <ProjectFeature p={preview("01")} />
 
       <section className="slide ed work-tune" id="tune">
         <div className="wrap ed-page">
@@ -174,11 +172,11 @@ export default function Home() {
         </div>
       </section>
 
-      <ProjectSpread major={project("02")} minor={project("03")} />
-      <ProjectSpread major={project("05")} minor={project("04")} flip />
-      <ProjectFeature p={project("06")} field />
-      <ProjectSpread major={project("08")} minor={project("07")} />
-      <ProjectSpread major={project("09")} minor={project("10")} flip />
+      <ProjectSpread major={preview("02")} minor={preview("03")} />
+      <ProjectSpread major={preview("05")} minor={preview("04")} flip />
+      <ProjectFeature p={preview("06")} field />
+      <ProjectSpread major={preview("08")} minor={preview("07")} />
+      <ProjectSpread major={preview("09")} minor={preview("10")} flip />
       <ProjectDrawer projects={previews} />
 
       {/* ---------- skills ---------- */}

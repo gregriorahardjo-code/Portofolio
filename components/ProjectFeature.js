@@ -1,3 +1,4 @@
+import { total } from "../lib/previews";
 import ProjectLink from "./ProjectLink";
 import Shot from "./Shot";
 import Title from "./Title";
@@ -12,12 +13,12 @@ export default function ProjectFeature({ p, field }) {
         </h2>
         <div className="wf-text">
           <p className="meta">
-            {p.num} / {p.org}, {p.date}
+            {p.num} / {total}
+            <span>{p.date}</span>
           </p>
-          <p className="wf-blurb">{p.blurb}</p>
-          <p className="meta">{p.tags.join(", ")}</p>
-          <ProjectLink p={p} className="btn">
-            Open project
+          <p className="wf-blurb">{p.hook}</p>
+          <ProjectLink p={p} className="btn inspect">
+            Inspect Project <i aria-hidden="true">→</i>
           </ProjectLink>
         </div>
         <ProjectLink p={p} className="wf-shot" tabIndex={-1} aria-hidden="true">
