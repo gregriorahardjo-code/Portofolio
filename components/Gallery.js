@@ -26,8 +26,6 @@ export default function Gallery({ slug, images }) {
           <figure key={img.src}>
             <button type="button" className="shot" onClick={() => setAt(i)} aria-label={`Enlarge: ${img.caption}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="bg" src={`/projects/${slug}/${img.src}`} alt="" aria-hidden="true" loading="lazy" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="fg" src={`/projects/${slug}/${img.src}`} alt={img.caption} loading="lazy" />
             </button>
             <figcaption>{img.caption}</figcaption>

@@ -18,5 +18,5 @@ export default function LoopClip({ src, poster, label }) {
     io.observe(v);
     return () => io.disconnect();
   }, []);
-  return <video ref={ref} className="fg" src={src} poster={poster} muted loop playsInline preload="none" aria-label={label} />;
+  return <video ref={ref} className="shot-clip" src={src} poster={poster} muted loop playsInline preload="none" aria-label={label} />;
 }

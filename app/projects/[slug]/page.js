@@ -1,5 +1,4 @@
 import Title from "../../../components/Title";
-import { tones } from "../../../lib/tones";
 import HornTuner from "../../../components/HornTuner";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -29,7 +28,7 @@ export default function CaseStudyPage({ params }) {
   const prev = caseStudies[(i - 1 + caseStudies.length) % caseStudies.length];
 
   return (
-    <section className="detail toned" style={{ "--tone": tones[study.num] }}>
+    <section className="detail case">
       <div className="wrap" style={{ maxWidth: "980px" }}>
         <div style={{ marginBottom: "1.5rem" }}>
           <BackLink />

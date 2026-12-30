@@ -1,25 +1,18 @@
-import ProjectTile from "../../components/ProjectTile";
-import Reveal from "../../components/Reveal";
+import ProjectDrawer from "../../components/ProjectDrawer";
+import ProjectIndex from "../../components/ProjectIndex";
+import { previews } from "../../lib/previews";
 import { projectsIndex } from "../../lib/projectsIndex";
 
 export const metadata = { title: "Projects" };
 
 export default function Projects() {
   return (
-    <section className="detail">
-      <div className="wrap">
-        <Reveal>
-          <p className="eyebrow">Archive</p>
-          <h1 className="section-title">All projects</h1>
-        </Reveal>
-        <div className="tile-grid">
-          {projectsIndex.map((p) => (
-            <Reveal key={p.num}>
-              <ProjectTile p={p} />
-            </Reveal>
-          ))}
-        </div>
+    <section className="work-index page">
+      <div className="wrap ed-page">
+        <h1>Projects</h1>
+        <ProjectIndex projects={projectsIndex} />
       </div>
+      <ProjectDrawer projects={previews} />
     </section>
   );
 }

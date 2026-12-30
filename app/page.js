@@ -10,14 +10,17 @@ import Recommendation from "../components/Recommendation";
 import Reveal from "../components/Reveal";
 import HomeSnap from "../components/HomeSnap";
 import SlideDots from "../components/SlideDots";
-import ProjectSlide from "../components/ProjectSlide";
+import ProjectDrawer from "../components/ProjectDrawer";
+import ProjectFeature from "../components/ProjectFeature";
+import ProjectSpread from "../components/ProjectSpread";
 import ProjectIndex from "../components/ProjectIndex";
 import HornTuner from "../components/HornTuner";
 import TimelineItem from "../components/TimelineItem";
 import { education, experience, leadership, publications, recommendation, leadershipQuote } from "../lib/site";
+import { previews } from "../lib/previews";
 import { projectsIndex, heroStats, roles } from "../lib/projectsIndex";
 
-const mainProjects = projectsIndex.slice(0, 10);
+const project = (num) => projectsIndex.find((p) => p.num === num);
 
 const slides = [
   { id: "top", label: "Home" },
@@ -25,9 +28,13 @@ const slides = [
   { id: "experience", label: "Experience" },
   { id: "experience-2", label: "More experience" },
   { id: "projects", label: "All projects" },
-  { id: "project-01", label: mainProjects[0].title },
+  { id: "project-01", label: "Ultrasonic horn" },
   { id: "tune", label: "Tune the horn" },
-  ...mainProjects.slice(1).map((p) => ({ id: `project-${p.num}`, label: p.title })),
+  { id: "project-02", label: "Seawater and voids" },
+  { id: "project-05", label: "Hinge and satellite panel" },
+  { id: "project-06", label: "IRIS surgical light", field: true },
+  { id: "project-08", label: "Engine plant and alloys" },
+  { id: "project-09", label: "I-beam and billboard" },
   { id: "skills", label: "Skills" },
   { id: "publications", label: "Publications" },
   { id: "contact", label: "Contact" },
@@ -146,36 +153,33 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- projects ---------- */}
-      <section className="slide" id="projects">
-        <div className="wrap">
-          <Reveal>
-            <p className="eyebrow">Projects</p>
-            <h2 className="section-title">All projects at a glance</h2>
-          </Reveal>
+      {/* ---------- selected work ---------- */}
+      <section className="slide ed work-index" id="projects">
+        <div className="wrap ed-page">
+          <h2>Projects</h2>
           <ProjectIndex projects={projectsIndex} />
         </div>
       </section>
 
-      <ProjectSlide p={mainProjects[0]} />
+      <ProjectFeature p={project("01")} />
 
-      <section className="slide" id="tune">
-        <div className="wrap">
-          <Reveal>
-            <p className="eyebrow">Try it</p>
-            <h2 className="section-title">Tune the horn to 20,000 Hz</h2>
-            <p className="lead">
-              The test machine shakes 20,000 times a second. The horn only passes that on if it naturally rings at the
-              same speed.
-            </p>
-          </Reveal>
+      <section className="slide ed work-tune" id="tune">
+        <div className="wrap ed-page">
+          <h2>Tune it yourself</h2>
+          <p className="wt-lead">
+            The test machine shakes 20,000 times a second. The horn only passes that on if it naturally rings at the
+            same speed. Get it to 20,000 Hz.
+          </p>
           <HornTuner />
         </div>
       </section>
 
-      {mainProjects.slice(1).map((p) => (
-        <ProjectSlide key={p.num} p={p} />
-      ))}
+      <ProjectSpread major={project("02")} minor={project("03")} />
+      <ProjectSpread major={project("05")} minor={project("04")} flip />
+      <ProjectFeature p={project("06")} field />
+      <ProjectSpread major={project("08")} minor={project("07")} />
+      <ProjectSpread major={project("09")} minor={project("10")} flip />
+      <ProjectDrawer projects={previews} />
 
       {/* ---------- skills ---------- */}
       <section className="slide" id="skills">

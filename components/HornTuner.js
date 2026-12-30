@@ -34,6 +34,9 @@ export default function HornTuner() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       const c = live.current;
+      const css = getComputedStyle(document.documentElement);
+      const accent = css.getPropertyValue("--accent").trim();
+      const rest = css.getPropertyValue("--rest").trim();
       // illustrative: motion fades as the horn moves away from the machine's 20 kHz
       const want = (w * 0.045) / Math.sqrt(1 + (c.off / 350) ** 2);
       amp += (want - amp) * 0.08;
@@ -48,7 +51,8 @@ export default function HornTuner() {
         phase: t / 170,
         amp: reduce ? 0 : amp,
         spin: reduce ? 0.4 : t / 4200,
-        alpha: 0.95,
+        alpha: 1,
+        color: (d) => `color-mix(in srgb, ${accent} ${Math.round(d * 100)}%, ${rest})`,
       });
       if (on) raf = requestAnimationFrame(paint);
     };
@@ -84,7 +88,7 @@ export default function HornTuner() {
   return (
     <div className="tuner">
       <div className={`tuner-view${tuned ? " ok" : ""}`}>
-        <canvas ref={ref} role="img" aria-label="Animated horn, coloured by how far each part moves" />
+        <canvas ref={ref} role="img" aria-label="Animated horn, darker where it moves more" />
         <div className="legend">
           <span>Still</span>
           <i />
@@ -104,7 +108,7 @@ export default function HornTuner() {
         </div>
         <p className={`tuner-msg${tuned ? " ok" : ""}`} aria-live="polite">
           {tuned
-            ? "Tuned. It rings with the machine, so the motion reaches the sample."
+            ? "Tuned. Now the motion reaches the sample."
             : off < 0
               ? `${Math.abs(off).toLocaleString("en-US")} Hz too low. Make it shorter.`
               : `${off.toLocaleString("en-US")} Hz too high. Make it longer.`}

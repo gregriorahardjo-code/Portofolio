@@ -34,7 +34,7 @@ export default function SlideDots({ slides }) {
   }, [slides]);
 
   return (
-    <nav className="slide-dots" aria-label="Slides">
+    <nav className={`slide-dots${slides[active]?.field ? " on-field" : ""}`} aria-label="Slides">
       {slides.map((s, i) => (
         <button
           key={s.id}

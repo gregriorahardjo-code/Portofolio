@@ -153,7 +153,16 @@ export default function HomeSnap() {
     };
     const onGoto = (e) => goToId(e.detail);
 
+    // while the project drawer is open, only the drawer may scroll
+    const drawer = () => document.querySelector("dialog[open]");
+
     const onWheel = (e) => {
+      const d = drawer();
+      if (d) {
+        const panel = d.querySelector(".drawer-panel");
+        if (!panel?.contains(e.target) || panel.scrollHeight <= panel.clientHeight) e.preventDefault();
+        return;
+      }
       if (!canHijack()) return;
       if (e.ctrlKey) return; // pinch zoom
       e.preventDefault();
@@ -176,7 +185,7 @@ export default function HomeSnap() {
     }, 60);
 
     const onKey = (e) => {
-      if (!canHijack()) return;
+      if (!canHijack() || drawer()) return;
       if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "")) return;
       const k = e.key;
       if (k === "ArrowDown" || k === "PageDown" || (k === " " && !e.shiftKey)) {
@@ -200,10 +209,10 @@ export default function HomeSnap() {
     // let sliders be dragged by finger without changing slide
     const onSlider = (e) => e.target.closest && e.target.closest('input[type="range"]');
     const onTouchStart = (e) => {
-      touchY = onSlider(e) ? null : e.touches[0].clientY;
+      touchY = onSlider(e) || drawer() ? null : e.touches[0].clientY;
     };
     const onTouchMove = (e) => {
-      if (!onSlider(e) && canHijack() && e.cancelable) e.preventDefault();
+      if (!onSlider(e) && !drawer() && canHijack() && e.cancelable) e.preventDefault();
     };
     const onTouchEnd = (e) => {
       if (touchY === null || !canHijack()) return;
