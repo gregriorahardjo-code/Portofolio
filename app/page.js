@@ -1,4 +1,5 @@
 import HeroCanvas from "../components/HeroCanvas";
+import LocalTime from "../components/LocalTime";
 import HeroPhoto from "../components/HeroPhoto";
 import TextRotator from "../components/TextRotator";
 import Counter from "../components/Counter";
@@ -40,34 +41,41 @@ export default function Home() {
 
       {/* ---------- 1. hero ---------- */}
       <header className="slide hero" id="top">
-        <HeroCanvas />
-        <div className="wrap">
-          <div className="hero-grid">
-            <div>
-              <div className="status-pill">
-                <span className="dot" /> U.S. CITIZEN · TEXAS A&amp;M UNIVERSITY
-              </div>
-              <h1>
-                Gregorio
-                <br />
-                <span className="grad">Rahardjo</span>
-              </h1>
-              <TextRotator items={roles} />
-              <div className="hero-actions">
-                <a href="#projects" className="btn primary">
-                  View projects →
-                </a>
-                <a href="#contact" className="btn">
-                  Let&apos;s connect
-                </a>
-              </div>
-            </div>
-            <HeroPhoto />
+        <div className="wrap ed-hero">
+          <div className="ed-top meta">
+            <p className="live">
+              <i aria-hidden="true" />
+              College Station <LocalTime />
+              <span>Open to internships</span>
+            </p>
+            <p>Texas A&amp;M University, class of 2028</p>
+            <p>U.S. citizen</p>
           </div>
-        </div>
-        <div className="scroll-hint">
-          Scroll
-          <span />
+
+          <h1>
+            <span>Gregorio</span> <span>Rahardjo</span>
+          </h1>
+          <HeroPhoto />
+
+          <div className="ed-intro">
+            <p className="ed-line">I design parts, test them, and fix whatever the test proves wrong.</p>
+            <TextRotator items={roles} />
+            <div className="hero-actions">
+              <a href="#projects" className="btn primary">
+                See the projects
+              </a>
+              <a href="#contact" className="btn">
+                Get in touch
+              </a>
+            </div>
+          </div>
+
+          <figure className="ed-fig">
+            <HeroCanvas />
+            <figcaption className="meta">
+              <a href="/projects/ultrasonic-horn">Titanium horn, tuned to ring at 20,000 Hz</a>
+            </figcaption>
+          </figure>
         </div>
       </header>
 

@@ -14,9 +14,8 @@ export default function ThemeToggle() {
     } catch {}
   };
   return (
-    <button type="button" className="theme-toggle" onClick={flip} aria-label={next === "dark" ? "Dark colors" : "Bright colors"}>
-      <i aria-hidden="true" />
-      <span>{next === "dark" ? "Dark" : "Bright"}</span>
+    <button type="button" className="theme-toggle" onClick={flip}>
+      {next === "dark" ? "Dark" : "Light"}
     </button>
   );
 }

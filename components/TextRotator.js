@@ -9,6 +9,10 @@ export default function TextRotator({ items }) {
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setN(items[i].length);
+      return;
+    }
     const full = items[i];
     let delay = deleting ? 28 : 65;
     if (!deleting && n === full.length) delay = 1700; // hold the finished line
@@ -26,10 +30,12 @@ export default function TextRotator({ items }) {
   }, [n, deleting, i, items]);
 
   return (
-    <div className="rotator" aria-label={items[i]}>
-      <span className="prompt">&gt;</span>
-      <span className="word">{items[i].slice(0, n)}</span>
-      <span className="caret" />
-    </div>
+    <p className="typed">
+      <span className="sr-only">{items.join(", ")}</span>
+      <span aria-hidden="true">
+        {items[i].slice(0, n)}
+        <i />
+      </span>
+    </p>
   );
 }

@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { drawHorn, solveHorn } from "../lib/horn";
+import { BLEND, drawHorn, solveHorn } from "../lib/horn";
 
-// The titanium horn from project 01, vibrating in its real mode shape (motion exaggerated).
+// A working drawing of the titanium horn from project 01: real lengths, real mode shape,
+// one ink. The motion is exaggerated so the eye can see it.
 const BACK = 62.45;
 const TIP = 63;
 
@@ -18,9 +19,10 @@ export default function HeroCanvas() {
     let w = 0;
     let h = 0;
     let raf = 0;
-    let running = true;
+    let running = false;
     let lean = 0;
     let target = 0;
+    let font = "";
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -29,67 +31,103 @@ export default function HeroCanvas() {
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      font = getComputedStyle(canvas).fontFamily;
     };
+
+    // one dimension line: ticks at both ends, label sitting in a gap
+    const dimension = (x1, x2, y, label, color) => {
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = 1;
+      const mid = (x1 + x2) / 2;
+      const half = ctx.measureText(label).width / 2 + 8;
+      ctx.beginPath();
+      ctx.moveTo(x1, y - 5);
+      ctx.lineTo(x1, y + 5);
+      ctx.moveTo(x2, y - 5);
+      ctx.lineTo(x2, y + 5);
+      ctx.moveTo(x1, y);
+      ctx.lineTo(mid - half, y);
+      ctx.moveTo(mid + half, y);
+      ctx.lineTo(x2, y);
+      ctx.stroke();
+      ctx.fillText(label, mid, y + 4);
+    };
+
     const paint = (t) => {
       ctx.clearRect(0, 0, w, h);
       lean += (target - lean) * 0.05;
-      const small = w < 860;
-      const bright = document.documentElement.dataset.theme !== "dark";
-      const len = small ? w * 1.25 : w * 0.76;
+      const css = getComputedStyle(document.documentElement);
+      const ink = css.getPropertyValue("--accent").trim();
+      const text = css.getPropertyValue("--ink").trim();
+      const scale = (w * 0.88) / sol.length;
+      const unit = Math.min(h * 0.17, w * 0.075);
+      const left = w / 2 - (sol.length * scale) / 2;
+      const cy = h * 0.43;
       drawHorn(ctx, {
-        cx: small ? w * 0.42 : w * 0.185,
-        cy: small ? h * 0.3 : h * 0.62,
-        scale: len / sol.length,
-        unit: small ? 46 : Math.min(h * 0.17, w * 0.085),
+        cx: w / 2,
+        cy,
+        scale,
+        unit,
         back: BACK,
         ratio: 2,
         sol,
         phase: t / 420,
-        amp: small ? 14 : 26,
-        spin: t / 5200 + lean,
-        tilt: -0.2,
-        alpha: bright ? (small ? 0.5 : 0.95) : small ? 0.26 : 0.46,
-        shade: bright ? 0.9 : 1,
+        amp: Math.min(16, w * 0.02),
+        spin: t / 6400 + lean,
+        color: ink,
+        alpha: 0.85,
       });
+      ctx.font = `500 12px ${font}`;
+      ctx.textAlign = "center";
+      const y = Math.min(h - 12, cy + unit * 2 + 30);
+      dimension(left, left + BACK * scale, y, "62.45 mm", text);
+      dimension(left + (BACK + BLEND) * scale, left + sol.length * scale, y, "63.00 mm", text);
     };
     const loop = (t) => {
       paint(t);
       if (running) raf = requestAnimationFrame(loop);
     };
-    const onResize = () => {
+    const redraw = () => {
       resize();
       if (reduce) paint(0);
     };
     const onMove = (e) => {
       target = (e.clientX / window.innerWidth - 0.5) * 1.4;
     };
-    resize();
-    if (reduce) paint(0);
-    else raf = requestAnimationFrame(loop);
-    window.addEventListener("resize", onResize);
-    window.addEventListener("pointermove", onMove, { passive: true });
-
-    // stop drawing once the hero is covered or the tab is hidden
+    // draw only while the hero is on screen and the tab is visible
     const check = () => {
-      const on = !reduce && window.scrollY < h && !document.hidden;
-      if (on && !running) {
-        running = true;
-        raf = requestAnimationFrame(loop);
-      } else if (!on && running) {
-        running = false;
-        cancelAnimationFrame(raf);
-      }
+      const on = !reduce && window.scrollY < window.innerHeight && !document.hidden;
+      if (on === running) return;
+      running = on;
+      cancelAnimationFrame(raf);
+      if (on) raf = requestAnimationFrame(loop);
     };
+    const size = new ResizeObserver(redraw);
+    const theme = new MutationObserver(redraw);
+    size.observe(canvas);
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    redraw();
+    check();
+    document.fonts?.ready.then(redraw);
+    window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("scroll", check, { passive: true });
     document.addEventListener("visibilitychange", check);
     return () => {
       running = false;
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", onResize);
+      size.disconnect();
+      theme.disconnect();
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("scroll", check);
       document.removeEventListener("visibilitychange", check);
     };
   }, []);
-  return <canvas ref={ref} aria-hidden="true" />;
+  return (
+    <canvas
+      ref={ref}
+      role="img"
+      aria-label="Moving line drawing of a titanium ultrasonic horn: a 62.45 mm wide end and a 63 mm narrow end"
+    />
+  );
 }

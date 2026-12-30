@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import ThemeToggle from "./ThemeToggle";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "/#experience", label: "Experience" },
@@ -14,9 +13,9 @@ const links = [
 ];
 
 export default function Nav() {
-  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -25,26 +24,42 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
-    <nav className={`site-nav ${scrolled || open ? "scrolled" : ""}`}>
+    <nav className={`site-nav${scrolled || open ? " scrolled" : ""}`} aria-label="Main">
       <div className="wrap row">
-        <Link href="/#top" className="mark" onClick={() => setOpen(false)}>
-          <span className="dot" />
-          Gregorio Rahardjo <span className="logo-role">| Mechanical Engineer</span>
+        <Link href="/#top" className="mark" onClick={close}>
+          Gregorio Rahardjo <span className="logo-role">Mechanical Engineer</span>
         </Link>
-        <ThemeToggle />
-        <button className="nav-toggle" aria-label="Toggle menu" onClick={() => setOpen((o) => !o)}>
-          {open ? "✕" : "☰"}
-        </button>
-        <ul className={open ? "open" : ""}>
+        <ul id="site-menu" className={open ? "open" : ""}>
           {links.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className={pathname === l.href ? "active" : ""} onClick={() => setOpen(false)}>
+              <Link href={l.href} onClick={close}>
                 {l.label}
               </Link>
             </li>
           ))}
         </ul>
+        <ThemeToggle />
+        <button
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
       </div>
     </nav>
   );

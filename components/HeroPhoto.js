@@ -1,44 +1,35 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
-const IMAGES = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `/hero-${n}.jpg`);
+const COUNT = 9;
+const src = (i) => `/hero-${i + 1}.jpg`;
+const two = (n) => String(n).padStart(2, "0");
 
-// HUD-style photo frame that cycles through the photos every 3 seconds.
+// Prints on a table: each photo keeps its own shape. Changes every 3 seconds, pauses on
+// hover, and a click goes to the next one.
 export default function HeroPhoto() {
   const [index, setIndex] = useState(0);
-  const seen = useRef(new Set([0, 1]));
-  // load each photo one step before it is shown, not all nine at once
-  seen.current.add(index).add((index + 1) % IMAGES.length);
+  const [held, setHeld] = useState(false);
+  const next = () => setIndex((i) => (i + 1) % COUNT);
 
   useEffect(() => {
-    const id = setInterval(() => setIndex((i) => (i + 1) % IMAGES.length), 3000);
-    return () => clearInterval(id);
-  }, []);
+    // fetch only the next photo, just before it is needed
+    new Image().src = src((index + 1) % COUNT);
+    if (held || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setTimeout(next, 3000);
+    return () => clearTimeout(id);
+  }, [index, held]);
 
   return (
-    <div className="hud">
-      {IMAGES.map((src, i) => (
-        <div
-          key={src}
-          className="slideimg"
-          style={{
-            opacity: i === index ? 1 : 0,
-            transform: i === index ? "scale(1)" : "scale(1.04)",
-          }}
-        >
-          {/* blurred fill so any photo shape fits without cropping the subject */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="bg" src={seen.current.has(i) ? src : undefined} alt="" aria-hidden="true" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="fg" src={seen.current.has(i) ? src : undefined} alt={i === index ? "Gregorio Rahardjo" : ""} />
-        </div>
-      ))}
-      <div className="scan" />
-      <span className="corner tl" />
-      <span className="corner tr" />
-      <span className="corner bl" />
-      <span className="corner br" />
+    <div className="prints" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)}>
+      <button type="button" onClick={next} aria-label={`Photo ${index + 1} of ${COUNT}. Show the next one`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img key={index} src={src(index)} alt="Gregorio Rahardjo" />
+      </button>
+      <p className="meta" aria-hidden="true">
+        {two(index + 1)} / {two(COUNT)}
+      </p>
     </div>
   );
 }

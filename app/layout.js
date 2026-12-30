@@ -1,10 +1,11 @@
 import localFont from "next/font/local";
 import "./globals.css";
+import "./editorial.css";
 import Nav from "../components/Nav";
 import ScrollProgress from "../components/ScrollProgress";
-import CursorGlow from "../components/CursorGlow";
 
 const font = localFont({ src: "./fonts/bricolage.woff2", weight: "200 800", variable: "--font-body", display: "swap" });
+const mono = localFont({ src: "./fonts/jetbrains-mono.woff2", weight: "100 800", variable: "--font-mono", display: "swap" });
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -28,11 +29,11 @@ export const metadata = {
   twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
 
-export const viewport = { themeColor: "#f4f7fd" };
+export const viewport = { themeColor: "#f4f3ef" };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning className={`${font.variable}`}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${font.variable} ${mono.variable}`}>
       <head>
         {/* use the visitor's saved choice before anything is drawn */}
         <script
@@ -43,7 +44,6 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <ScrollProgress />
-        <CursorGlow />
         <Nav />
         <main>{children}</main>
         <noscript>
