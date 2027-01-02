@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Pic from "./Pic";
 import ProjectLink from "./ProjectLink";
 
 const KINDS = ["All", "Design", "Simulation", "Testing", "Manufacturing", "Code"];
@@ -46,8 +47,7 @@ export default function ProjectIndex({ projects }) {
       </ul>
       <div className={`ledger-print${at >= 0 ? " on" : ""}`} ref={print} aria-hidden="true">
         {projects.map((p, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={p.num} className={at === i ? "on" : ""} src={p.cover} alt="" loading="lazy" />
+          <Pic key={p.num} className={at === i ? "on" : ""} src={p.cover} alt="" />
         ))}
       </div>
     </div>

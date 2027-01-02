@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Pic from "./Pic";
 
 // Even picture grid. Click any picture to see it full screen (arrow keys / Esc work).
 export default function Gallery({ slug, images }) {
@@ -25,8 +26,7 @@ export default function Gallery({ slug, images }) {
         {images.map((img, i) => (
           <figure key={img.src}>
             <button type="button" className="shot" onClick={() => setAt(i)} aria-label={`Enlarge: ${img.caption}`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="fg" src={`/projects/${slug}/${img.src}`} alt={img.caption} loading="lazy" />
+              <Pic className="fg" src={`/projects/${slug}/${img.src}`} alt={img.caption} />
             </button>
             <figcaption>{img.caption}</figcaption>
           </figure>
@@ -45,8 +45,7 @@ export default function Gallery({ slug, images }) {
       >
         {cur && (
           <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/projects/${slug}/${cur.src}`} alt={cur.caption} />
+            <Pic key={cur.src} src={`/projects/${slug}/${cur.src}`} alt={cur.caption} loading="eager" />
             <div className="lb-bar">
               {n > 1 && <button type="button" onClick={() => go(-1)} aria-label="Previous picture">←</button>}
               <span>{cur.caption}</span>

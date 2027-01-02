@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 // Short silent clip that only loads and plays while it is on screen.
-export default function LoopClip({ src, poster, label }) {
+export default function LoopClip({ src, poster, label, className = "" }) {
   const ref = useRef(null);
   useEffect(() => {
     const v = ref.current;
@@ -18,5 +18,5 @@ export default function LoopClip({ src, poster, label }) {
     io.observe(v);
     return () => io.disconnect();
   }, []);
-  return <video ref={ref} className="shot-clip" src={src} poster={poster} muted loop playsInline preload="none" aria-label={label} />;
+  return <video ref={ref} className={`shot-clip ${className}`} src={src} poster={poster} muted loop playsInline preload="none" aria-label={label} />;
 }

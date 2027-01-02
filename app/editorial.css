@@ -287,7 +287,7 @@ a:hover .inspect i, .inspect:hover i { transform: translateX(5px); }
 .case .case-section h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; }
 [data-theme] .case .tip { background: none; border: 0; border-left: 3px solid var(--accent); border-radius: 0; color: var(--ink); }
 [data-theme] .case figure, .case .gallery-grid figure { background: none; border: 0; border-radius: 0; box-shadow: none; }
-.case .shot { background: var(--surface); }
+.case .shot { background: none; }
 [data-theme] .case .gallery-grid .shot img.fg { filter: none; }
 .case figcaption { font-family: var(--font-mono), monospace; font-size: 0.8rem; padding: 0.55rem 0 0; color: var(--muted); }
 .case .gallery-grid.even { gap: 2rem 1.5rem; }
@@ -494,3 +494,10 @@ html[data-theme] .slide.contact { background: var(--bg); color: var(--ink); min-
   .foot > a { padding: 0.5rem 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ways a > span:first-child, .mail a { transition: none; } }
+
+/* cut-out pictures: one file per theme, straight on the page */
+html[data-theme="light"] .on-dark, html[data-theme="dark"] .on-light { display: none !important; }
+html[data-theme] .lightbox .on-light { display: none !important; }
+html[data-theme] .lightbox .on-dark { display: block !important; }
+[data-theme] img.cut, [data-theme] .shot:has(img.cut) { background: none; border: 0; box-shadow: none; }
+.ledger-print:has(img.cut.on) { background: var(--bg); }
